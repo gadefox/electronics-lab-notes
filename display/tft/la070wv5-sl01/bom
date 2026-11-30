@@ -1,0 +1,7 @@
+IC:
+(ISL)24858      Renesas             15-ch reference voltage generator
+(ISL)78419      Renesas             PMIC; I2C (28h)
+C02H            ON Semiconductor    EEPROM; CAT24C02; 256B; I2C (52h)
+
+Q:
+ALY                                 NPN

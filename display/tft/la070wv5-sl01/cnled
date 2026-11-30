@@ -1,0 +1,7 @@
+pin fpc
+1   LED_A
+2   LED_K1
+3   LED_A
+4   LED_K3
+5   NTC_VCC
+6   NTC_OUT

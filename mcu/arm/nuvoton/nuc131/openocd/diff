@@ -1,0 +1,280 @@
+diff --git a/src/flash/nor/ambiqmicro.c b/src/flash/nor/ambiqmicro.c
+index 2b458bc8f..bb893778c 100644
+--- a/src/flash/nor/ambiqmicro.c
++++ b/src/flash/nor/ambiqmicro.c
+@@ -124,7 +124,7 @@ FLASH_BANK_COMMAND_HANDLER(ambiqmicro_flash_bank_command)
+ 	if (CMD_ARGC < 6)
+ 		return ERROR_COMMAND_SYNTAX_ERROR;
+ 
+-	ambiqmicro_info = calloc(sizeof(struct ambiqmicro_flash_bank), 1);
++	ambiqmicro_info = calloc(1, sizeof(struct ambiqmicro_flash_bank));
+ 
+ 	bank->driver_priv = ambiqmicro_info;
+ 
+diff --git a/src/flash/nor/kinetis.c b/src/flash/nor/kinetis.c
+index 7137b4aa0..2de3b910b 100644
+--- a/src/flash/nor/kinetis.c
++++ b/src/flash/nor/kinetis.c
+@@ -898,7 +898,7 @@ FLASH_BANK_COMMAND_HANDLER(kinetis_flash_bank_command)
+ 	k_chip = kinetis_get_chip(target);
+ 
+ 	if (!k_chip) {
+-		k_chip = calloc(sizeof(struct kinetis_chip), 1);
++		k_chip = calloc(1, sizeof(struct kinetis_chip));
+ 		if (!k_chip) {
+ 			LOG_ERROR("No memory");
+ 			return ERROR_FAIL;
+@@ -999,7 +999,7 @@ static int kinetis_create_missing_banks(struct kinetis_chip *k_chip)
+ 					 bank_idx - k_chip->num_pflash_blocks);
+ 		}
+ 
+-		bank = calloc(sizeof(struct flash_bank), 1);
++		bank = calloc(1, sizeof(struct flash_bank));
+ 		if (!bank)
+ 			return ERROR_FAIL;
+ 
+diff --git a/src/flash/nor/max32xxx.c b/src/flash/nor/max32xxx.c
+index 51d6ae271..59a14af8b 100644
+--- a/src/flash/nor/max32xxx.c
++++ b/src/flash/nor/max32xxx.c
+@@ -87,7 +87,7 @@ FLASH_BANK_COMMAND_HANDLER(max32xxx_flash_bank_command)
+ 		return ERROR_FLASH_BANK_INVALID;
+ 	}
+ 
+-	info = calloc(sizeof(struct max32xxx_flash_bank), 1);
++	info = calloc(1, sizeof(struct max32xxx_flash_bank));
+ 	COMMAND_PARSE_NUMBER(uint, CMD_ARGV[2], info->flash_size);
+ 	COMMAND_PARSE_NUMBER(uint, CMD_ARGV[6], info->flc_base);
+ 	COMMAND_PARSE_NUMBER(uint, CMD_ARGV[7], info->sector_size);
+diff --git a/src/flash/nor/msp432.c b/src/flash/nor/msp432.c
+index d9b9695df..cad7c6eb9 100644
+--- a/src/flash/nor/msp432.c
++++ b/src/flash/nor/msp432.c
+@@ -937,7 +937,7 @@ static int msp432_probe(struct flash_bank *bank)
+ 
+ 	if (is_main && MSP432P4 == msp432_bank->family_type) {
+ 		/* Create the info flash bank needed by MSP432P4 variants */
+-		struct flash_bank *info = calloc(sizeof(struct flash_bank), 1);
++		struct flash_bank *info = calloc(1, sizeof(struct flash_bank));
+ 		if (!info)
+ 			return ERROR_FAIL;
+ 
+diff --git a/src/flash/nor/numicro_dap.c b/src/flash/nor/numicro_dap.c
+index 0756160fa..43a285ed8 100644
+--- a/src/flash/nor/numicro_dap.c
++++ b/src/flash/nor/numicro_dap.c
+@@ -781,6 +781,7 @@ static const struct numicro_dap_cpu_type numicro_dap_parts[] = {
+ 	{"M0515LDE", 0x11413103, FLASH_TYPE_M0_AHB5, NUMICRO_DAP_BANKS(0x10000, 0x1000, 0), SECTOR_SIZE_512},
+ 	{"NUC1311LD2AE", 0x11413100, FLASH_TYPE_M0_AHB5, NUMICRO_DAP_BANKS(0x10000, 0x1000, 0), SECTOR_SIZE_512},
+ 	{"NUC1311LC2AE", 0x11413101, FLASH_TYPE_M0_AHB5, NUMICRO_DAP_BANKS(0x8000, 0x1000, 0), SECTOR_SIZE_512},
++   	{"NUC13111LD2AE", 0x11413102, FLASH_TYPE_M0_AHB5, NUMICRO_DAP_BANKS(0x10000, 0x1000, 0), SECTOR_SIZE_512},
+ 	{"NUC131LC2AE", 0x10013103, FLASH_TYPE_M0_AHB5, NUMICRO_DAP_BANKS(0x8000, 0x1000, 0), SECTOR_SIZE_512},
+ 	{"NUC131LD2AE", 0x10013100, FLASH_TYPE_M0_AHB5, NUMICRO_DAP_BANKS(0x10000, 0x1000, 0), SECTOR_SIZE_512},
+ 	{"NUC131SC2AE", 0x10013113, FLASH_TYPE_M0_AHB5, NUMICRO_DAP_BANKS(0x8000, 0x1000, 0), SECTOR_SIZE_512},
+diff --git a/src/flash/nor/stellaris.c b/src/flash/nor/stellaris.c
+index 3a78952ef..8c582b294 100644
+--- a/src/flash/nor/stellaris.c
++++ b/src/flash/nor/stellaris.c
+@@ -453,7 +453,7 @@ FLASH_BANK_COMMAND_HANDLER(stellaris_flash_bank_command)
+ 	if (CMD_ARGC < 6)
+ 		return ERROR_COMMAND_SYNTAX_ERROR;
+ 
+-	stellaris_info = calloc(sizeof(struct stellaris_flash_bank), 1);
++	stellaris_info = calloc(1, sizeof(struct stellaris_flash_bank));
+ 	bank->base = 0x0;
+ 	bank->driver_priv = stellaris_info;
+ 
+diff --git a/src/flash/nor/stm32f2x.c b/src/flash/nor/stm32f2x.c
+index 36b7a0da5..99bd99490 100644
+--- a/src/flash/nor/stm32f2x.c
++++ b/src/flash/nor/stm32f2x.c
+@@ -1018,7 +1018,7 @@ static int stm32x_probe(struct flash_bank *bank)
+ 		assert(num_sectors > 0);
+ 
+ 		bank->num_sectors = num_sectors;
+-		bank->sectors = calloc(sizeof(struct flash_sector), num_sectors);
++		bank->sectors = calloc(num_sectors, sizeof(struct flash_sector));
+ 
+ 		if (stm32x_otp_is_f7(bank))
+ 			bank->size = STM32F7_OTP_SIZE;
+diff --git a/src/flash/nor/tcl.c b/src/flash/nor/tcl.c
+index d96d866ca..55fe53c5e 100644
+--- a/src/flash/nor/tcl.c
++++ b/src/flash/nor/tcl.c
+@@ -1315,8 +1315,7 @@ COMMAND_HANDLER(handle_flash_banks_command)
+ 	if (CMD_ARGC != 0)
+ 		return ERROR_COMMAND_SYNTAX_ERROR;
+ 
+-	unsigned n = 0;
+-	for (struct flash_bank *p = flash_bank_list(); p; p = p->next, n++) {
++	for (struct flash_bank *p = flash_bank_list(); p; p = p->next) {
+ 		command_print(CMD, "#%d : %s (%s) at " TARGET_ADDR_FMT ", size 0x%8.8" PRIx32 ", "
+ 			"buswidth %u, chipwidth %u", p->bank_number,
+ 			p->name, p->driver->name, p->base, p->size,
+diff --git a/src/helper/log.c b/src/helper/log.c
+index e6a70a3f5..a43480584 100644
+--- a/src/helper/log.c
++++ b/src/helper/log.c
+@@ -80,7 +80,7 @@ static void log_puts(enum log_levels level,
+ 	const char *function,
+ 	const char *string)
+ {
+-	char *f;
++	const char *f;
+ 
+ 	if (!log_output) {
+ 		/* log_init() not called yet; print on stderr */
+diff --git a/src/helper/options.c b/src/helper/options.c
+index 879d0e01d..a8d17ec09 100644
+--- a/src/helper/options.c
++++ b/src/helper/options.c
+@@ -233,7 +233,7 @@ static char *find_relative_path(const char *from, const char *to)
+ 	while (from[0] != '\0') {
+ 		if (from[0] != '/')
+ 			i++;
+-		char *next = strchr(from, '/');
++		const char *next = strchr(from, '/');
+ 		if (!next)
+ 			break;
+ 		from = next + 1;
+diff --git a/src/jtag/drivers/ulink.c b/src/jtag/drivers/ulink.c
+index fd29f126e..e70780c49 100644
+--- a/src/jtag/drivers/ulink.c
++++ b/src/jtag/drivers/ulink.c
+@@ -1473,7 +1473,7 @@ static int ulink_queue_scan(struct ulink *device, struct jtag_command *cmd)
+ 
+ 	/* Allocate TDO buffer if required */
+ 	if ((type == SCAN_IN) || (type == SCAN_IO)) {
+-		tdo_buffer_start = calloc(sizeof(uint8_t), scan_size_bytes);
++		tdo_buffer_start = calloc(scan_size_bytes, sizeof(uint8_t));
+ 
+ 		if (!tdo_buffer_start)
+ 			return ERROR_FAIL;
+diff --git a/src/rtos/eCos.c b/src/rtos/eCos.c
+index 963bb61cf..3ab202e27 100644
+--- a/src/rtos/eCos.c
++++ b/src/rtos/eCos.c
+@@ -511,7 +511,7 @@ static bool ecos_escape_string(const char *raw, char *out, size_t limit)
+ 			continue;
+ 		}
+ 
+-		char *fidx = strchr(tokens, *raw);
++		const char *fidx = strchr(tokens, *raw);
+ 		if (!fidx) {
+ 			/* Should never happen assuming xmlchars
+ 			 * vector and tokens string match. */
+diff --git a/src/server/gdb_server.c b/src/server/gdb_server.c
+index 47ca050c6..70c2b13c3 100644
+--- a/src/server/gdb_server.c
++++ b/src/server/gdb_server.c
+@@ -3020,7 +3020,7 @@ static bool gdb_handle_vcont_packet(struct connection *connection, const char *p
+ 
+ 	if (parse[0] == ';') {
+ 		++parse;
+-		--packet_size;
++//		--packet_size;
+ 	}
+ 
+ 	/* simple case, a continue packet */
+@@ -3059,14 +3059,14 @@ static bool gdb_handle_vcont_packet(struct connection *connection, const char *p
+ 		int current_pc = 1;
+ 		int64_t thread_id;
+ 		parse++;
+-		packet_size--;
++//		packet_size--;
+ 		if (parse[0] == ':') {
+ 			char *endp;
+ 			parse++;
+-			packet_size--;
++//			packet_size--;
+ 			thread_id = strtoll(parse, &endp, 16);
+ 			if (endp) {
+-				packet_size -= endp - parse;
++//			packet_size -= endp - parse;
+ 				parse = endp;
+ 			}
+ 		} else {
+@@ -3089,7 +3089,7 @@ static bool gdb_handle_vcont_packet(struct connection *connection, const char *p
+ 
+ 		if (parse[0] == ';') {
+ 			++parse;
+-			--packet_size;
++//			--packet_size;
+ 
+ 			if (parse[0] == 'c') {
+ 				parse += 1;
+diff --git a/src/server/telnet_server.c b/src/server/telnet_server.c
+index 938bc5b06..fa3523553 100644
+--- a/src/server/telnet_server.c
++++ b/src/server/telnet_server.c
+@@ -68,7 +68,7 @@ static int telnet_outputline(struct connection *connection, const char *line)
+ 
+ 	/* process lines in buffer */
+ 	while (*line) {
+-		char *line_end = strchr(line, '\n');
++		const char *line_end = strchr(line, '\n');
+ 
+ 		if (line_end)
+ 			len = line_end-line;
+diff --git a/src/target/arc_jtag.c b/src/target/arc_jtag.c
+index ddb4f6232..a186709c6 100644
+--- a/src/target/arc_jtag.c
++++ b/src/target/arc_jtag.c
+@@ -298,7 +298,7 @@ static int arc_jtag_read_registers(struct arc_jtag *jtag_info, uint32_t type,
+ 			ARC_JTAG_READ_FROM_CORE_REG : ARC_JTAG_READ_FROM_AUX_REG);
+ 	arc_jtag_enque_set_transaction(jtag_info, transaction, TAP_DRPAUSE);
+ 
+-	uint8_t *data_buf = calloc(sizeof(uint8_t), count * 4);
++	uint8_t *data_buf = calloc(count * 4, sizeof(uint8_t));
+ 
+ 	arc_jtag_enque_register_rw(jtag_info, addr, data_buf, NULL, count);
+ 
+@@ -498,7 +498,7 @@ int arc_jtag_read_memory(struct arc_jtag *jtag_info, uint32_t addr,
+ 	if (!count)
+ 		return ERROR_OK;
+ 
+-	data_buf = calloc(sizeof(uint8_t), count * 4);
++	data_buf = calloc(count * 4, sizeof(uint8_t));
+ 	arc_jtag_enque_reset_transaction(jtag_info);
+ 
+ 	/* We are reading from memory. */
+diff --git a/src/target/arm7_9_common.c b/src/target/arm7_9_common.c
+index 8f87d9cda..0632290d9 100644
+--- a/src/target/arm7_9_common.c
++++ b/src/target/arm7_9_common.c
+@@ -1553,7 +1553,6 @@ static int arm7_9_restore_context(struct target *target)
+ 
+ 		if (dirty) {
+ 			uint32_t mask = 0x0;
+-			int num_regs = 0;
+ 			uint32_t regs[16];
+ 
+ 			if (mode_change) {
+@@ -1576,7 +1575,6 @@ static int arm7_9_restore_context(struct target *target)
+ 				if (reg->dirty) {
+ 					regs[j] = buf_get_u32(reg->value, 0, 32);
+ 					mask |= 1 << j;
+-					num_regs++;
+ 					reg->dirty = false;
+ 					reg->valid = true;
+ 					LOG_DEBUG("writing register %i mode %s "
+diff --git a/src/target/riscv/riscv.c b/src/target/riscv/riscv.c
+index 8dafa02b4..865abd080 100644
+--- a/src/target/riscv/riscv.c
++++ b/src/target/riscv/riscv.c
+@@ -2187,7 +2187,6 @@ int riscv_openocd_poll(struct target *target)
+ 	int halted_hart = -1;
+ 
+ 	if (target->smp) {
+-		unsigned halts_discovered = 0;
+ 		unsigned should_remain_halted = 0;
+ 		unsigned should_resume = 0;
+ 		struct target_list *list;
+@@ -2203,7 +2202,6 @@ int riscv_openocd_poll(struct target *target)
+ 				t->debug_reason = DBG_REASON_NOTHALTED;
+ 				break;
+ 			case RPH_DISCOVERED_HALTED:
+-				halts_discovered++;
+ 				t->state = TARGET_HALTED;
+ 				enum riscv_halt_reason halt_reason =
+ 					riscv_halt_reason(t, r->current_hartid);

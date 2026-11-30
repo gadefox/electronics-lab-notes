@@ -1,0 +1,4 @@
+gpio probe
+D2   SWCLK
+D3   SWDIO
+D4   RESETn
