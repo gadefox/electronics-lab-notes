@@ -1,0 +1,41 @@
+AVDD────┤├────AGND
+       1µF
+
+AVDD1────┤├────GND
+        1µF
+
+FB────AGND
+
+V1────┤├────V2
+     1µF
+
+V3────┤├────V4
+     1µF
+
+VCC────────AVDD
+      0Ω
+    (large)
+
+VCC────┤├────AGND
+
+VCC────┤├────GND
+
+VGH────┤├────GND
+      1µF
+
+VGOFF_H────┤├────GND
+          1µF
+
+VGOFF_L────┤├────GND
+          1µF
+
+       AVDD
+        │
+         10kΩ
+        │
+        │   10µF
+VCOM────┼────┤├────FRP
+        │
+         34.8kΩ
+        │
+     VGOFF_L
