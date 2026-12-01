@@ -1,6 +1,6 @@
-tv   262×th         ; 16.65ms
-tvw  3×th           ; 190.68µs
-
-tvbp 25×th          ; 1.59ms
-tvd  220×th         ; 13.98ms
-tvfp 17×th          ; 1.08ms
+name th× val [ms]
+tvw  3   0.190
+tvbp 25  1.59
+tvd  220 13.98
+tvfp 17  1.08
+tv   262 16.65

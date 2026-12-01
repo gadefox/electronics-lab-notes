@@ -1,4 +1,4 @@
-bit meaning
+bit value
 0   0
 1   0
 2   0: turn off driver and DC/DC; 1: normal operating
