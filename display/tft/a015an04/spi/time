@@ -1,1 +1,6 @@
-tw=12.75µs
+symbol meaning                 minimum [ns]
+tcd    CS distinguish          1000
+tcv    CS to VSYNC             1000
+tssw   serial clock high/low   120
+tiht   serial data hold time   120
+tist   serial data setup time  120
