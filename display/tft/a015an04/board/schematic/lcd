@@ -1,3 +1,12 @@
+VCC────────AVDD
+      0Ω
+    (large)
+
+VCC────┤├────GND
+
+VCC────┤├────AGND
+      1µF
+
 AVDD────┤├────AGND
        1µF
 
@@ -12,16 +21,7 @@ V1────┤├────V2
 V3────┤├────V4
      1µF
 
-VCC────────AVDD
-      0Ω
-    (large)
-
-VCC────┤├────AGND
-
-VCC────┤├────GND
-
 VGH────┤├────GND
-      1µF
 
 VGOFF_H────┤├────GND
           1µF

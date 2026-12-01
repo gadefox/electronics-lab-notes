@@ -1,5 +1,5 @@
-write(0x0001)  // R0
-write(0x2001)  // R1
-write(0x400c)  // R2
-write(0x6004)  // R3
-write(0x800e)  // R4
+write(1)      // R0
+write(2001h)  // R1
+write(400c)   // R2
+write(6004h)  // R3
+write(800e)   // R4
