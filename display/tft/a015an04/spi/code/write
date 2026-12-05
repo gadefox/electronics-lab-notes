@@ -1,13 +1,9 @@
-cs_low
-delay_ns(200)
+cs_low; delay_ns(200)
 
 for 15..0:
-  data_set(value & (1 << i))
-  delay_ns(130)
-  clk_high
-  delay_ns(170)
-  clk_low
-  delay_ns(130)
+  clk_low;                    delay_ns(100)
+  data_set(value & (1 << i)); delay_ns(150)
+  clk_high;                   delay_ns(230)
 
-cs_high
-delay_us(2)
+clk_low; delay_ns(150)
+cs_high; delay_us(2)

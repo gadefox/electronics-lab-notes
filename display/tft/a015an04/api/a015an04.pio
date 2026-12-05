@@ -1,0 +1,56 @@
+.program a015an04
+.side_set 2                     ; 0: DCLK, 1: HSYNC
+
+.wrap_target
+; HSYNC high: 6 DCLK
+  out x, 1           side 0b10  ; bit0 ➜ x
+  out y, 1           side 0b11  ; bit1 ➜ y
+  out null, 32       side 0b10  ; drop remaining bits, trigger autopull
+  jmp !x vs0         side 0b11
+  set pins, 1        side 0b10  ; VSYNC = H
+  jmp vs_done        side 0b11
+vs0:
+  set pins, 0        side 0b10  ; VSYNC = L
+  nop                side 0b11
+vs_done:
+  nop                side 0b10
+  nop                side 0b11
+  nop                side 0b10
+  nop                side 0b11
+  nop                side 0b10
+  set x, 24          side 0b11
+
+; HSYNC low: 25 DCLK
+hs_low:
+  nop                side 0b00
+  jmp x-- hs_low     side 0b01
+
+; blank: 32 DCLK
+  set x, 29          side 0b10
+  nop                side 0b11
+blank1:
+  nop                side 0b10
+  jmp x-- blank1     side 0b11  ; 30 DCLK
+
+  mov x, isr         side 0b10   ; x = 279
+  jmp !y blank       side 0b11
+
+; data: 280 DCLK
+data:
+  out pins, 6        side 0b10  ; D0-5
+  jmp x-- data       side 0b11
+  jmp tail           side 0b10
+
+; no data: 280 DCLK
+blank:
+  nop                side 0b10
+  jmp x-- blank      side 0b11
+  nop                side 0b10
+
+; 17 DCLK
+tail:
+  set x, 15          side 0b11
+tail_loop:
+  nop                side 0b10
+  jmp x-- tail_loop  side 0b11
+.wrap

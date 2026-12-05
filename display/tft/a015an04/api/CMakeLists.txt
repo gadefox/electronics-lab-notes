@@ -1,0 +1,11 @@
+cmake_minimum_required(VERSION 3.13)
+set(PICO_BOARD yd_rp2040_4m)
+include($ENV{PICO_SDK_PATH}/external/pico_sdk_import.cmake)
+
+project(disp C CXX ASM)
+pico_sdk_init()
+
+add_executable(disp a015an04.c main.c)
+target_link_libraries(disp hardware_dma hardware_pio pico_stdlib)
+pico_generate_pio_header(disp ${CMAKE_CURRENT_LIST_DIR}/a015an04.pio)
+pico_add_extra_outputs(disp)
