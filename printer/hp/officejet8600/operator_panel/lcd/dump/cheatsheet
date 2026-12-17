@@ -1,3 +1,5 @@
+stm8swim flash --device stm8s103f3 --file dump.ihx --verify --reset
+
 stm8swim shell
 swim> resume
 swim> halt
