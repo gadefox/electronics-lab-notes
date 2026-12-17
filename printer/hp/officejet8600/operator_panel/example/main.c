@@ -5,8 +5,12 @@
 #include "button.h"
 #include "hp8600ui.h"
 
+#define TEST_UI  1
+
 //------------------------------------------------------------------------------
 // UI panel commands
+
+#if TEST_UI
 
 static size_t step;
 
@@ -86,10 +90,55 @@ static void test_cap_reg(uint8_t reg) {
 static void on_button(void) {
   printf("step=%d\n", step);
   status_led_set_state(!(step % 2));
+
+  test_blink();
 }
 
 //------------------------------------------------------------------------------
+
+// Return a printable name for a key id
+const char *ui_key_name(ui_key_t key) {
+  switch (key) {
+    case UI_KEY_RIGHT:    return "▶";
+    case UI_KEY_QUESTION: return "?";
+    case UI_KEY_CANCEL:   return "×";
+    case UI_KEY_WIFI:     return "wifi";
+    case UI_KEY_HOME:     return "home";
+    case UI_KEY_LEFT:     return "◀";
+    case UI_KEY_BACK:     return "back";
+    case UI_KEY_STAR:     return "*";
+    case UI_KEY_HASH:     return "#";
+    case UI_KEY_0:        return "0";
+    case UI_KEY_1:        return "1";
+    case UI_KEY_2:        return "2";
+    case UI_KEY_3:        return "3";
+    case UI_KEY_4:        return "4";
+    case UI_KEY_5:        return "5";
+    case UI_KEY_6:        return "6";
+    case UI_KEY_7:        return "7";
+    case UI_KEY_8:        return "8";
+    case UI_KEY_9:        return "9";
+  }
+}
+
+static void on_touch_key(ui_key_t key) {
+  if (key < UI_KEY_MAX) {
+    const char *name = ui_key_name(key);
+    printf("ui: touch: key=%s\n", name);
+  }
+}
+
+static void on_touch_lcd(uint8_t x, uint8_t y, uint8_t state) {
+  if (!state)
+    printf("ui: touch: lcd x=%d y=%d\n", x, y);
+}
+
+#endif  /* TEST_UI */
+
+//------------------------------------------------------------------------------
 // LCD display
+
+#if TEST_LCD
 
 static void rect(int x0, int y0, int w, int h, uint32_t c) {
   for (int y = y0; y < y0 + h; y++)
@@ -177,71 +226,43 @@ static void (*const pats[])(void) = {
 
 #define N_PATS  (sizeof(pats) / sizeof(pats[0]))
 
-//------------------------------------------------------------------------------
-
-// Return a printable name for a key id
-const char *ui_key_name(ui_key_t key) {
-  switch (key) {
-    case UI_KEY_RIGHT:    return "▶";
-    case UI_KEY_QUESTION: return "?";
-    case UI_KEY_CANCEL:   return "×";
-    case UI_KEY_WIFI:     return "wifi";
-    case UI_KEY_HOME:     return "home";
-    case UI_KEY_LEFT:     return "◀";
-    case UI_KEY_BACK:     return "back";
-    case UI_KEY_STAR:     return "*";
-    case UI_KEY_HASH:     return "#";
-    case UI_KEY_0:        return "0";
-    case UI_KEY_1:        return "1";
-    case UI_KEY_2:        return "2";
-    case UI_KEY_3:        return "3";
-    case UI_KEY_4:        return "4";
-    case UI_KEY_5:        return "5";
-    case UI_KEY_6:        return "6";
-    case UI_KEY_7:        return "7";
-    case UI_KEY_8:        return "8";
-    case UI_KEY_9:        return "9";
-  }
-}
-
-static void on_touch_key(ui_key_t key) {
-  if (key < UI_KEY_MAX) {
-    const char *name = ui_key_name(key);
-    printf("ui: touch: key=%s\n", name);
-  }
-}
-
-static void on_touch_lcd(uint8_t x, uint8_t y, uint8_t state) {
-  if (!state)
-    printf("ui: touch: lcd x=%d y=%d\n", x, y);
-}
+#endif  /* TEST_LCD */
 
 //------------------------------------------------------------------------------
 
 int main(void) {
   stdio_init_all();
 
+#if TEST_UI
   while (!stdio_usb_connected())
     sleep_ms(100);
 
   status_led_init();
   button_init(PICO_DEFAULT_BUTTON_PIN, on_button);
 
-//  ui_init(on_touch_key, on_touch_lcd);
+  ui_init(on_touch_key, on_touch_lcd);
+#endif  /* TEST_UI */
+
+#if TEST_LCD
   tft_init();
 
   int pat_idx = 0;
   absolute_time_t next_pat = get_absolute_time();
+#endif  /* TEST_LCD */
 
   while (true) {
     // Background tasks (non-blocking)
+#if TEST_UI
     button_task_update();
-//    ui_task_update();
+    ui_task_update();
+#endif  /* TEST_UI */
 
+#if TEST_LCD
     if (time_reached(next_pat)) {
       pats[pat_idx]();
       pat_idx = (pat_idx + 1) % N_PATS;
       next_pat = make_timeout_time_ms(3000);
     }
+#endif  /* TEST_LCD */
   }
 }

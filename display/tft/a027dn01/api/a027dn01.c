@@ -9,7 +9,7 @@
 //------------------------------------------------------------------------------
 // PIO
 
-#define DCLK_HZ  13500000.0f
+#define DCLK_HZ  16000000.0f
 
 #define PIN_DCLK   0
 #define PIN_HSYNC  (PIN_DCLK + 1)
@@ -63,8 +63,8 @@ static inline void pio_init(PIO pio, uint sm, uint offset) {
 // Stream buffer
 
 #define FRAME_LINES  242
-#define V_START      1    // VSYNC line -> first active line (estimated)
-#define VS_LINES     1    // VSYNC is low for one whole line
+#define V_START      1    // VSYNC line -> first active line (tvbp = 2 tH)
+#define VS_LINES     1    // one line carries the VSYNC pulse (2 DCLK wide)
 
 #define STREAM_SIZE  (FRAME_LINES + TFT_H * TFT_W)
 #define ROW_STRIDE   (TFT_W + 1)

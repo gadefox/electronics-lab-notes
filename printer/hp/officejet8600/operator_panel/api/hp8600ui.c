@@ -29,11 +29,12 @@ static void dump(const char *name, const uint8_t *buf, uint n) {
 
 #define SPI  spi0
 
-#define PIN_IRQ   17
-#define PIN_SCK   18
-#define PIN_MISO  16
-#define PIN_MOSI  19
-#define PIN_NRST  20
+                      // cn1: GND 3, VCC 6, LED_A 8
+#define PIN_IRQ   17  // 9
+#define PIN_SCK   18  // 7
+#define PIN_MISO  16  // 12
+#define PIN_MOSI  19  // 11
+#define PIN_NRST  20  // 10
 
 //------------------------------------------------------------------------------
 

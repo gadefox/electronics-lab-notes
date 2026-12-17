@@ -10,8 +10,8 @@
 static uint8_t s_button_pin;
 static bool s_last_raw_state = true;     // Assuming active-low with pull-up (true = released)
 static bool s_stable_state = true;       // Debounced stable state
-static uint32_t s_last_debounce_time = 0;
-static button_callback_t s_click_callback = NULL;
+static uint32_t s_last_debounce_time;
+static button_callback_t s_click_callback;
 
 //------------------------------------------------------------------------------
 

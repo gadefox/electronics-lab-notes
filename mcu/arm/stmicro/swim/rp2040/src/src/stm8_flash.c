@@ -1,5 +1,6 @@
 #include "stm8_flash.h"
 #include <stdio.h>
+#include <string.h>
 #include "stm8_dm.h"
 #include "swim_phy.h"
 
@@ -381,70 +382,60 @@ rpsw_status_t stm8_flash_write_block(uint32_t address, const uint8_t *data, size
 
     rpsw_status_t st = require_program_unlocked();
     if (st != RPSW_OK) {
-        flash_diag_set("erase:require_unlocked", address, st);
+        flash_diag_set("write:require_unlocked", address, st);
         return st;
     }
 
     /*
-     * Use conservative byte programming for the MVP. Program memory is already
-     * unlocked by the host/backend before this command, but STM8 program flash
-     * writes still need PRG/NPRG set. Without PRG the controller reports
-     * WR_PG_DIS even when IAPSR.PUL is set.
+     * CR2.PRG selects standard BLOCK programming: the controller expects all
+     * 64 bytes of an aligned block in one sequence. Partial blocks are merged
+     * with the current flash content first. PRG is cleared by hardware.
      */
-    st = set_flash_cr2(STM8_CR2_PRG);
-    if (st != RPSW_OK) {
-        flash_diag_set("write:set_cr2_prg", address, st);
-        return st;
-    }
-
-    for (size_t i = 0; i < len; i++) {
-        if (data[i] == STM8_FLASH_ERASED_VALUE) {
-            continue;
+    while (len != 0u) {
+        uint32_t base = address & ~(uint32_t)(STM8_FLASH_BLOCK_SIZE - 1u);
+        size_t offset = address - base;
+        size_t n = STM8_FLASH_BLOCK_SIZE - offset;
+        if (n > len) {
+            n = len;
         }
 
-        st = write_u8(address + (uint32_t)i, data[i]);
-        rpsw_status_t trigger_status = st;
-        if (st == RPSW_ERR_SWIM_TIMEOUT || st == RPSW_ERR_SWIM_NACK) {
-            st = flash_busy_delay_and_resync(5000u);
+        uint8_t block[STM8_FLASH_BLOCK_SIZE];
+        if (n != STM8_FLASH_BLOCK_SIZE) {
+            st = stm8_dm_memory_read(base, block, STM8_FLASH_BLOCK_SIZE);
             if (st != RPSW_OK) {
-                snprintf(g_flash_last_error, sizeof(g_flash_last_error),
-                         "write:post_trigger_resync_after_timeout addr=0x%06lx trigger=%s resync=%s",
-                         (unsigned long)(address + (uint32_t)i),
-                         rpsw_status_text(trigger_status),
-                         rpsw_status_text(st));
+                flash_diag_set("write:read_block", base, st);
+                return st;
             }
-        } else if (st == RPSW_OK) {
-            /*
-             * For byte programming a successful write ACK means SWIM is still
-             * alive. Do not issue COMM_RESET here: it can race with EOP/HVOFF
-             * observation and make wait_flash_complete() report a false target
-             * error. Just give the flash controller time to finish.
-             */
-            swim_phy_delay_us(5000u);
-        } else {
-            flash_diag_set("write:trigger_write", address + (uint32_t)i, st);
         }
+        memcpy(&block[offset], data, n);
+
+        st = set_flash_cr2(STM8_CR2_PRG);
         if (st != RPSW_OK) {
             (void)clear_flash_cr2();
+            flash_diag_set("write:set_cr2_prg", base, st);
             return st;
         }
+
+        st = stm8_dm_memory_write(base, block, STM8_FLASH_BLOCK_SIZE);
+        /* NACK/timeout here can mean the target is busy programming. */
+        if (st == RPSW_OK || st == RPSW_ERR_SWIM_TIMEOUT || st == RPSW_ERR_SWIM_NACK) {
+            st = flash_busy_delay_and_resync(10000u);
+        }
+        if (st != RPSW_OK) {
+            flash_diag_set("write:block", base, st);
+            return st;
+        }
+
         st = wait_flash_complete(0u);
         if (st != RPSW_OK) {
-            if (g_flash_last_error[0] == '\0') {
-                (void)clear_flash_cr2();
-                if (g_flash_last_error[0] == '\0') {
-                    flash_diag_set("write:wait_complete", address + (uint32_t)i, st);
-                }
-            }
+            flash_diag_set("write:wait_complete", base, st);
             return st;
         }
+
+        address += (uint32_t)n;
+        data += n;
+        len -= n;
     }
 
-    st = clear_flash_cr2();
-    if (st != RPSW_OK) {
-        flash_diag_set("write:clear_cr2", address, st);
-        return st;
-    }
-
-     return RPSW_OK;
+    return RPSW_OK;
 }

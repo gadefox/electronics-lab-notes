@@ -11,7 +11,7 @@
 #define RP2040_SWIM_FW_NAME "rp2040-swim"
 #define RP2040_SWIM_FW_VERSION_MAJOR 0u
 #define RP2040_SWIM_FW_VERSION_MINOR 1u
-#define RP2040_SWIM_FW_VERSION_PATCH 0u
+#define RP2040_SWIM_FW_VERSION_PATCH 1u
 
 /*
  * Electrical safety:
