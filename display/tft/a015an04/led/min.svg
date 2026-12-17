@@ -1,0 +1,78 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 240 670 380" width="804" height="456" font-family="Arial, Helvetica, sans-serif" font-size="15" xmlns:c2pa="http://c2pa.org/manifest">
+<rect x="0" y="240" width="670" height="380" fill="#fff"/>
+<g stroke="#000" stroke-width="2" fill="none" stroke-linecap="square" stroke-linejoin="miter">
+<path d="M120 270 L310 270"/>
+<text x="110" y="275" text-anchor="end" font-size="14" fill="#000" stroke="none">3.3V</text>
+<circle cx="210" cy="270" r="4" fill="#000" stroke="none"/>
+<path d="M210 270 L210 295"/>
+<path d="M210 305 L210 330"/>
+<path d="M198 295 L222 295"/>
+<path d="M198 305 L222 305"/>
+<path d="M210 330 L210 338"/>
+<path d="M199 338 L221 338"/>
+<path d="M203 343 L217 343"/>
+<path d="M207 348 L213 348"/>
+<text x="230" y="305" text-anchor="start" font-size="14" fill="#000" stroke="none">1µF</text>
+<path d="M310 270 L310 291"/>
+<path d="M310 339 L310 360"/>
+<path d="M310 291 a6 6 0 0 1 0 12 a6 6 0 0 1 0 12 a6 6 0 0 1 0 12 a6 6 0 0 1 0 12"/>
+<text x="324" y="315" text-anchor="start" font-size="14" fill="#000" stroke="none">47µH</text>
+<circle cx="310" cy="360" r="4" fill="#000" stroke="none"/>
+<path d="M310 360 L310 410"/>
+<path d="M270 450 L290 450"/>
+<path d="M290 432 L290 468"/>
+<path d="M290 442 L310 424 L310 410"/>
+<path d="M290 458 L310 476 L310 490"/>
+<polygon points="306,472.4 297.324,469.973 302.676,464.027" fill="#000"/>
+<path d="M310 490 L310 510"/>
+<path d="M310 510 L310 518"/>
+<path d="M299 518 L321 518"/>
+<path d="M303 523 L317 523"/>
+<path d="M307 528 L313 528"/>
+<text x="312" y="455" text-anchor="start" font-size="14" fill="#000" stroke="none">MMBT3904</text>
+<path d="M310 360 L359 360"/>
+<path d="M381 360 L430 360"/>
+<polygon points="359,351 359,369 381,360"/>
+<path d="M381 351 L381 369"/>
+<text x="350" y="342" text-anchor="start" font-size="14" fill="#000" stroke="none">FS1J3</text>
+<circle cx="430" cy="360" r="4" fill="#000" stroke="none"/>
+<path d="M430 360 L430 390"/>
+<path d="M430 400 L430 430"/>
+<path d="M418 390 L442 390"/>
+<path d="M418 400 L442 400"/>
+<path d="M430 430 L430 438"/>
+<path d="M419 438 L441 438"/>
+<path d="M423 443 L437 443"/>
+<path d="M427 448 L433 448"/>
+<text x="448" y="400" text-anchor="start" font-size="14" fill="#000" stroke="none">10µF</text>
+<text x="506" y="365" text-anchor="start" font-size="14" fill="#000" stroke="none">LED_A</text>
+<path d="M430 360 L500 360"/>
+<text x="506" y="448" text-anchor="start" font-size="14" fill="#000" stroke="none">FB (LED_K)</text>
+<g transform="translate(15 -29)">
+<path d="M500 485 L500 515"/>
+<path d="M500 555 L500 570"/>
+<rect x="492" y="515" width="16" height="40" fill="#fff"/>
+<path d="M500 570 L500 578"/>
+<path d="M489 578 L511 578"/>
+<path d="M493 583 L507 583"/>
+<path d="M497 588 L503 588"/>
+<text x="516" y="540" text-anchor="start" font-size="14" fill="#000" stroke="none">30Ω</text>
+</g>
+<path d="M120 450 L135 450"/>
+<path d="M135 450 L172.5 450"/>
+<path d="M212.5 450 L250 450"/>
+<rect x="172.5" y="442" width="40" height="16" fill="#fff"/>
+<path d="M250 450 L270 450"/>
+<circle cx="250" cy="450" r="4" fill="#000" stroke="none"/>
+<circle cx="135" cy="450" r="4" fill="#000" stroke="none"/>
+<text x="110" y="456" text-anchor="end" font-size="14" fill="#000" stroke="none">DRV</text>
+<text x="177" y="479" text-anchor="start" font-size="14" fill="#000" stroke="none">4.3kΩ</text>
+<path d="M135 450 L135 415 L188 415"/>
+<path d="M198 415 L250 415 L250 450"/>
+<path d="M188 403 L188 427"/>
+<path d="M198 403 L198 427"/>
+<circle cx="250" cy="450" r="4" fill="#000" stroke="none"/>
+<circle cx="135" cy="450" r="4" fill="#000" stroke="none"/>
+<text x="193" y="396" text-anchor="middle" font-size="14" fill="#000" stroke="none">1nF</text>
+</g>
+</svg>

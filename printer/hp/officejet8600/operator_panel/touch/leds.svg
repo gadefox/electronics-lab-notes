@@ -1,0 +1,112 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 660" width="800" height="660" font-family="Arial, Helvetica, sans-serif" font-size="14" xmlns:c2pa="http://c2pa.org/manifest">
+<rect width="800" height="660" fill="#fff"/>
+<g stroke="#000" stroke-width="2" fill="none" stroke-linecap="square" stroke-linejoin="miter">
+<path d="M 75 225 L 270 225"/>
+<path d="M 170 225 L 170 283"/><path d="M 150 283 L 190 283"/><path d="M 150 295 L 190 295"/><path d="M 170 295 L 170 345"/>
+<path d="M 270 135 L 270 470"/>
+<path d="M 75 90 L 310 90"/>
+<path d="M 332 90 L 380 90"/>
+<rect x="380" y="81" width="50" height="18"/>
+<path d="M 430 90 L 640 90"/>
+<path d="M 270 135 L 310 135"/>
+<path d="M 332 135 L 380 135"/>
+<rect x="380" y="126" width="50" height="18"/>
+<path d="M 430 135 L 640 135"/>
+<path d="M 310 124 L 310 146 L 332 135 L 310 124"/>
+<path d="M 332 123 L 332 147"/>
+<path d="M 270 180 L 310 180"/>
+<path d="M 332 180 L 380 180"/>
+<rect x="380" y="171" width="50" height="18"/>
+<path d="M 430 180 L 640 180"/>
+<path d="M 310 169 L 310 191 L 332 180 L 310 169"/>
+<path d="M 332 168 L 332 192"/>
+<path d="M 270 225 L 310 225"/>
+<path d="M 332 225 L 380 225"/>
+<rect x="380" y="216" width="50" height="18"/>
+<path d="M 430 225 L 640 225"/>
+<path d="M 310 214 L 310 236 L 332 225 L 310 214"/>
+<path d="M 332 213 L 332 237"/>
+<path d="M 270 270 L 310 270"/>
+<path d="M 332 270 L 380 270"/>
+<rect x="380" y="261" width="50" height="18"/>
+<path d="M 430 270 L 640 270"/>
+<path d="M 310 259 L 310 281 L 332 270 L 310 259"/>
+<path d="M 332 258 L 332 282"/>
+<path d="M 270 315 L 310 315"/>
+<path d="M 332 315 L 380 315"/>
+<rect x="380" y="306" width="50" height="18"/>
+<path d="M 430 315 L 640 315"/>
+<path d="M 310 304 L 310 326 L 332 315 L 310 304"/>
+<path d="M 332 303 L 332 327"/>
+<path d="M 270 360 L 310 360"/>
+<path d="M 332 360 L 380 360"/>
+<rect x="380" y="351" width="50" height="18"/>
+<path d="M 430 360 L 640 360"/>
+<path d="M 258 470 L 282 470"/>
+<path d="M 258 492 L 282 492 L 270 470 L 258 492"/>
+<path d="M 270 492 L 270 560"/>
+<path d="M 256 560 L 284 560"/><path d="M 261 566 L 279 566"/><path d="M 266.500 572 L 273.500 572"/>
+<rect x="640" y="50" width="140" height="385"/>
+<path d="M 640 405 L 560 405"/>
+</g>
+<g stroke="#e00000" stroke-width="2" fill="none" stroke-linecap="square" stroke-linejoin="miter">
+<path d="M 310 79 L 310 101 L 332 90 L 310 79"/>
+<path d="M 332 78 L 332 102"/>
+</g>
+<g stroke="#00f" stroke-width="2" fill="none" stroke-linecap="square" stroke-linejoin="miter">
+<path d="M 310 349 L 310 371 L 332 360 L 310 349"/>
+<path d="M 332 348 L 332 372"/>
+</g>
+<g fill="#000">
+<circle cx="270" cy="180" r="4.5"/>
+<circle cx="270" cy="225" r="4.5"/>
+<circle cx="270" cy="270" r="4.5"/>
+<circle cx="270" cy="315" r="4.5"/>
+<circle cx="270" cy="360" r="4.5"/>
+<circle cx="170" cy="225" r="4.5"/>
+<text x="20" y="95">VCC</text>
+<text x="20" y="230">LED_A</text>
+<text x="20" y="248">J1_18</text>
+<text x="138" y="293" text-anchor="end">C25</text>
+<text x="170" y="369" text-anchor="middle">GND</text>
+<text x="246" y="485" text-anchor="end">D7</text>
+<text x="321" y="73" text-anchor="middle" fill="#e00000">DS6 red</text>
+<text x="405" y="76" text-anchor="middle">R40 75Ω</text>
+<text x="321" y="118" text-anchor="middle">DS1</text>
+<text x="405" y="121" text-anchor="middle">R31 83Ω</text>
+<text x="321" y="163" text-anchor="middle">DS2</text>
+<text x="405" y="166" text-anchor="middle">R33 83Ω</text>
+<text x="321" y="208" text-anchor="middle">DS3</text>
+<text x="405" y="211" text-anchor="middle">R35 83Ω</text>
+<text x="321" y="253" text-anchor="middle">DS4</text>
+<text x="405" y="256" text-anchor="middle">R37 83Ω</text>
+<text x="321" y="298" text-anchor="middle">DS5</text>
+<text x="405" y="301" text-anchor="middle">R39 83Ω</text>
+<text x="321" y="343" text-anchor="middle" fill="#00f">DS11 blue</text>
+<text x="405" y="346" text-anchor="middle">R52 100Ω</text>
+<g stroke="#000" stroke-width="2" fill="none" stroke-linecap="square" stroke-linejoin="miter">
+<path d="M 476 121 L 490 108 L 504 121"/>
+<path d="M 480 119 L 480 130 L 500 130 L 500 119"/>
+<path d="M 487 130 L 487 123 L 493 123 L 493 130"/>
+</g>
+<path d="M 487 206 L 496 206 A 6 6 0 0 1 496 218 L 486 218" fill="none" stroke="#000" stroke-width="2" stroke-linecap="square"/>
+<path d="M 479 206 L 488 201 L 488 211 Z" fill="#000" stroke="#000" stroke-width="1" stroke-linejoin="miter"/>
+<text x="490" y="266" text-anchor="middle" font-size="22" font-weight="bold">?</text>
+<path d="M 498 299 L 482 291 L 482 307 Z" fill="#000" stroke="#000" stroke-width="2" stroke-linejoin="miter"/>
+<path d="M 482 66 L 498 82 M 498 66 L 482 82" fill="none" stroke="#e00000" stroke-width="2.500" stroke-linecap="square"/>
+<circle cx="490" cy="346" r="7" fill="#00f" stroke="#00f" stroke-width="2"/>
+<path d="M 482 164 L 498 156 L 498 172 Z" fill="#000" stroke="#000" stroke-width="2" stroke-linejoin="miter"/>
+<text x="648" y="95" text-anchor="start">14</text>
+<text x="648" y="140" text-anchor="start">9</text>
+<text x="648" y="185" text-anchor="start">10</text>
+<text x="648" y="230" text-anchor="start">11</text>
+<text x="648" y="275" text-anchor="start">12</text>
+<text x="648" y="320" text-anchor="start">13</text>
+<text x="648" y="365" text-anchor="start">15</text>
+<text x="648" y="410" text-anchor="start">16</text>
+<text x="550" y="405" text-anchor="end">numpad</text>
+<text x="550" y="423" text-anchor="end">2xLED</text>
+<text x="710" y="205" text-anchor="middle" font-size="18">U3</text>
+<text x="710" y="227" text-anchor="middle" font-size="14">CAP1114</text>
+</g>
+</svg>

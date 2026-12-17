@@ -1,0 +1,10 @@
+num freq   format
+    [MHz]
+0   9.7    UPS051
+1   24.54  UPS052       ; default
+2   27     UPS052
+3   24.54  YUV (mode A)
+4   27     YUV (mode A)
+5   24.54  YUV (mode B) 
+6   27     YUV (mode B) 
+7   27     CCIR_656

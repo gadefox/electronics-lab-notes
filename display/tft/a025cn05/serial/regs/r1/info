@@ -1,0 +1,4 @@
+shut down charge pump setting
+shut down PWM control circuit setting
+standby mode setting
+global reset for 3-wire registers

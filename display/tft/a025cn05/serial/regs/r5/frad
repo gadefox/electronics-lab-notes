@@ -1,0 +1,4 @@
+num FRAD
+0   odd/even frame `tstv` are the same
+1   even frame tstv = HDL settings + 1
+2   odd frame tstv = HDL settings + 1

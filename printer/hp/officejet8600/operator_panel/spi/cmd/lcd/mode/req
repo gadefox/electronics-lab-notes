@@ -1,0 +1,4 @@
++00 byte req                =9
++01 byte mode               see `mode`
+----
+ 02 sizeof

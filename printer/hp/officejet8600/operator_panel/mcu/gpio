@@ -1,0 +1,27 @@
+PB0  LCD  touch  LX
+PB1  LCD  touch  BY
+PB2  J4   LED
+PB3
+PB4  CAP  I2C    SCK
+PB5  CAP  I2C    SDA
+PB6  LCD  touch  LX
+PB7  LCD  touch  TY
+
+PC1  LCD  serial CSn
+PC2  LCD  touch  RX
+PC3  LCD  touch  BY
+PC4  J1   IRQ
+PC5  J1   SPI    SCK
+PC6  J1   SPI    MOSI
+PC7  J1   SPI    MISO
+
+PD0  CAP  ALERT
+PD1  J6   SWIM
+PD2  LCD  touch  LX
+PD3  CAP  RESET
+PD4  LCD  serial SCL
+PD5  LCD  serial SDA
+PD6  -
+PD7  -
+
+PE5  -

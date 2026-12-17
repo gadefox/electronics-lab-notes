@@ -1,0 +1,5 @@
++00 byte touch_led_toggle_en
++01 byte cap_read_base_reg
++02 byte cap_read_idx
+----
+ 03 sizeof

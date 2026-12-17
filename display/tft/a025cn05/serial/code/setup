@@ -1,0 +1,6 @@
+write(000D)   // R0: global reset initial
+write(0005)   // R0: global reset (GRB=0, all registers default)
+write(000D)   // R0: global reset recovery
+write(6000h)  // R3: SEL=0 (UPS051 9.7MHz)
+..            // set registers
+write(000F)

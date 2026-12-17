@@ -1,0 +1,12 @@
+                        MOSI     MISO
++00          byte       cmd      -
++01          byte       len      7F              len < 8
++02          byte[len]  data     7F
++02+len      byte       chk      7F              see `chk`
++03+len      byte       1        cmd (echo)
++04+len      byte       7F       rlen            rlen < 9
++05+len      byte[rlen] 7F       rdata
++05+len+rlen byte       7F       rchk            see `chk`
++06+len+rlen byte       7F       status          0: OK, 30: err
+----
+ 07+len+rlen sizeof

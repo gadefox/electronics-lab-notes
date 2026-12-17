@@ -1,0 +1,40 @@
+1  VCOM             common electrode driving voltage
+2  VCOM
+3  VGL              negative low power supply for gate driver output
+4  C4P              pins to connect capacitance for power circuitry
+5  C4M              pins to connect capacitance for power circuitry
+6  VGH              positive power supply for gate driver output
+7  FRP              frame polarity output for VCOM
+8  VCAC             define the amplitude of the VCOM swing
+9  VINT3            intermediate voltage for charge pump
+10 C3P              pins to connect capacitance for power circuitry
+11 C3M              pins to connect capacitance for power circuitry
+12 VINT2            intermediate voltage for charge pump
+13 C2P              pins to connect capacitance for power circuitry
+14 C2M              pins to connect capacitance for power circuitry
+15 VINT1            intermediate voltage for charge pump
+16 C1P              pins to connect capacitance for power circuitry
+17 C1M              pins to connect capacitance for power circuitry
+18 PGND             charge pump power GND
+19 PVDD             charge pump power VDD
+20 DRV
+21 LED_A
+22 LED_A
+23 FB
+24 GND
+25 GND
+26 VCC
+27 CS
+28 SDA
+29 SCL
+30 HSYNC
+31 VSYNC
+32 DCLK
+33 D7
+34 D6
+35 D5
+36 D4
+37 D3
+38 D2
+39 D1
+40 D0

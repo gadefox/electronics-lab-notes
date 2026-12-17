@@ -1,0 +1,45 @@
+1  -
+                            2  TOUCH_RX/D3
+3  TOUCH_TY/D2
+                            4  TOUCH_LX/D1
+5  TOUCH_BY/D4
+                            6  -
+7  C366B
+                            8  CS
+9  SDA
+                            10 SCL
+11 HSYNC
+                            12 VSYNC
+13 DCLK
+                            14 D7
+15 D6
+                            16 D5
+17 D4
+                            18 D3
+19 D2
+                            20 D1
+21 D0
+                            22 GND
+23 VCC
+                            24 C361
+25 C39A
+                            26 C39B
+27 C47A
+                            28 C47B
+29 C362
+                            30 C46B
+31 C46A
+                            32 C363
+33 C368
+                            34 C48B
+35 C48A
+                            36 C365
+37 C364
+                            38 GND
+39 C366A
+                            40 C366B
+41 C367
+                            42 DRV
+43 LED_A
+                            44 FB
+45 C366B

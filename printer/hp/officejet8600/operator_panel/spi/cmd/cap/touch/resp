@@ -1,0 +1,10 @@
++00 byte unused
++01 byte unused
++02 byte numpad_col1
++03 byte numpad_col2
++04 byte numpad_col3
++05 byte unused
++06 byte wifi
++07 byte keys
+----
+ 08 sizeof

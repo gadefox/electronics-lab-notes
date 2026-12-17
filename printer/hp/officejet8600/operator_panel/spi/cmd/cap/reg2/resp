@@ -1,0 +1,5 @@
++00 byte value[15:14]
++01 byte value[13:7]
++02 byte value[6:0]
+----
+ 03 sizeof

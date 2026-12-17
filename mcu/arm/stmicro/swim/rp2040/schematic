@@ -1,0 +1,7 @@
+        VCC
+         │
+          2.2kΩ
+         │
+GPIO2────┴────SWIM
+
+GPIO3────RSTn

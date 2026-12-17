@@ -1,0 +1,5 @@
+write(1)      // R0
+write(2000h)  // R1
+write(400C)   // R2
+write(6000h)  // R3
+write(800E)   // R4

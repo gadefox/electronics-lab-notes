@@ -1,0 +1,17 @@
+bit value
+0   FBV0
+1   FBV1
+2   FBV2
+3   PDTY0
+4   PDTY1
+5   AVDD0
+6   AVDD1
+7   AVDD2
+8   -
+9   -
+10  -
+11  r/w
+12  1
+13  0
+14  0
+15  0

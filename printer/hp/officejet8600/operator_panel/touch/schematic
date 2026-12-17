@@ -1,0 +1,21 @@
+ALERT────MCU_PD0
+
+         R58=1kΩ
+RST────┬────────MCU_PD4
+       │
+       └───┤├───GND
+          C37
+
+             VCC
+              │
+               R600=1kΩ
+              │
+SMCLK────────┴────MCU_I2C_SCL
+     R56=82.5Ω
+
+              VCC
+               │
+                R601=1kΩ
+               │
+SMDATA────────┴────MCU_I2C_SDA
+      R57=82.5Ω

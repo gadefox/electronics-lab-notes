@@ -1,0 +1,6 @@
+lcd_write(055D)  // R5: RESET=0, STB=1, PFM=70%, backlight=0, VGH/VGL charge pump=1
+lcd_write(2B00)  // R43(0)
+delay(50)        // 1.25ms
+init
+lcd_write(055F)  // R5: RESET=0, STB=1, PFM=70%, backlight=1, VGH/VGL charge pump=1
+lcd_write(2B01)  // R43(1)

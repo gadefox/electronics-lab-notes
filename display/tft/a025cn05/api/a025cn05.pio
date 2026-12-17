@@ -1,0 +1,65 @@
+; tH = 617 DCLK:
+;   0          HSYNC low (1 DCLK)
+;   1..99      back porch
+;   100..579   480 pixels
+;   580..616   front porch
+;
+; VSYNC: low for 2 DCLK, HSYNC falling edge exactly in the middle
+
+.program a025cn05
+.side_set 2                      ; bit0 = DCLK, bit1 = HSYNC
+
+.wrap_target
+; ---- idx 613, 614: read VSYNC bit, HSYNC=H ----
+  out x, 1           side 0b10   ; bit0 -> x
+  jmp !x vs_line     side 0b11   ; x==0 -> VSYNC line
+  nop                side 0b10   ; (idx 614)
+  nop                side 0b11
+
+; ---- idx 0: HSYNC low, 1 DCLK ----
+hs_low:
+  set y, 2           side 0b00   ; outer loop counter
+  nop                side 0b01
+
+; ---- idx 1..99: back porch ----
+  set pins, 1        side 0b10   ; VSYNC=H (end of VSYNC pulse), HSYNC=H
+outer:
+  set x, 30          side 0b11
+inner:
+  nop                side 0b10
+  jmp x-- inner      side 0b11   ; 31 DCLK
+  jmp y-- outer      side 0b10   ; 3x inner loop: idx 2..96
+  out y, 1           side 0b11   ; idx 97: bit1 -> y (data flag)
+  out null, 32       side 0b10   ; idx 98: drop the rest, autopull loads next word
+  mov x, isr         side 0b11   ; x = 479
+  nop                side 0b10   ; idx 99
+  jmp !y blank       side 0b11
+
+; ---- idx 100..579: 480 DCLK of data ----
+data:
+  out pins, 8        side 0b10
+  jmp x-- data       side 0b11
+  jmp tail           side 0b10   ; idx 580
+
+; ---- blank line: 480 DCLK ----
+blank:
+  nop                side 0b10
+  jmp x-- blank      side 0b11
+  nop                side 0b10   ; idx 580
+
+; ---- front porch ----
+tail:
+  set x, 31          side 0b11
+tail_loop:
+  nop                side 0b10
+  jmp x-- tail_loop  side 0b11   ; 32 DCLK: idx 581..612
+  nop                side 0b10   ; idx 613
+  nop                side 0b11
+  nop                side 0b10   ; idx 614
+  nop                side 0b11
+.wrap
+
+; ---- VSYNC line: VSYNC low from idx 616 (HSYNC falls 1 DCLK later) ----
+vs_line:
+  set pins, 0        side 0b10
+  jmp hs_low         side 0b11

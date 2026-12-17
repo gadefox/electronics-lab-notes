@@ -1,0 +1,13 @@
+cs_low
+delay_ns(2250)
+
+for 15..0:
+  data_set(value & (1 << i))
+  delay_ns(1250)
+  clk_high
+  delay_ns(1250)
+  clk_low
+
+delay_ns(2500)
+cs_high
+delay_ms(25)

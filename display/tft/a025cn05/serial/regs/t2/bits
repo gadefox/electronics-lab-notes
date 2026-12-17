@@ -1,0 +1,17 @@
+bit value
+0   VCOMDC0
+1   VCOMDC1
+2   VCOMDC2
+3   VCOMDC3
+4   VCOMDC4
+5   VCOMDC5
+6   0: external, 1: internal
+7   -
+8   -
+9   -
+10  -
+11  r/w
+12  1
+13  0
+14  1
+15  0

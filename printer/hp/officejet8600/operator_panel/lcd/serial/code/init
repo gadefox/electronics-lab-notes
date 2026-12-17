@@ -1,0 +1,21 @@
+lcd_write(051E)     // R5: RESET=1, STB=0, backlight=1, VGH/VGL charge pump=1
+delay(100)          // 2.5ms
+delay(100)          // 2.5ms
+lcd_write(0744h)    // R7: HBLK=68
+lcd_write(0C04)     // R12: DCLKpol=0, Hdpol=0, Vdpol=1
+lcd_write(1301h)    // R19(1)
+lcd_write(1600h)    // R22(0)
+lcd_write(000C)     // R0: VCOM_AC=5.1V
+lcd_write(01AF)     // R1: VCDCE=1, VCOM_DC=1.01V
+lcd_write(1744h)    // R23(68)
+lcd_write(1831h)    // R24(49)
+lcd_write(1942h)    // R25(66)
+lcd_write(1A43)     // R26(67)
+lcd_write(A100)     // R97(0)
+lcd_write(A502)     // R101(2)
+lcd_write(A903)     // R105(3)
+lcd_write(ACF0)     // R108(F0)
+lcd_write(B001)     // R112(1)
+lcd_write(AB00)     // R107(0)
+lcd_write(040B)     // R4: NTSC/PAL=x, VDIR=1, HDIR=1
+lcd_write(2B01)     // R43(1)

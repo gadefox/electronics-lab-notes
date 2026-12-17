@@ -1,0 +1,12 @@
+stm8swim enter
+stm8swim probe
+
+stm8swim read --addr 0x7F00 --len 11 --out cpu && xxd cpu
+stm8swim read --addr 0x7F90 --len 11 --out dm && xxd dm
+stm8swim shell
+
+stm8swim rop-status --device stm8s103f3
+stm8swim read --addr 0x8000 --len 8192 --out fw
+stm8swim unlock --device stm8s103f3 --flash
+stm8swim unlock --device stm8s103f3 --eeprom
+stm8swim flash --device stm8s103f3 --file firmware.ihx --verify --reset

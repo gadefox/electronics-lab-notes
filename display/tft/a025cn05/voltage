@@ -1,0 +1,6 @@
+name value [V]
+VCC  3.3
+VGH  12.5
+VGL  -12.5
+VCAC 5              ; see R6 register
+VFB  0.6            ; see T0 register

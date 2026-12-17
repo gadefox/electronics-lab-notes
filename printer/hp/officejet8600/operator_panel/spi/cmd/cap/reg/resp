@@ -1,0 +1,10 @@
++00 byte value[15:12]
++01 byte value[11:8]
++02 byte value[7:4]
++03 byte value[3:0]
++04 byte touch_led_toggle_en
++05 byte unused
++06 byte unused
++07 byte unused
+----
+ 08 sizeof

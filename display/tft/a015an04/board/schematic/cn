@@ -1,0 +1,8 @@
+                     f.bead
+DCLK/CS/SCL/SDA────┬────────[LCD]
+                   │
+                   └───┤├───GND
+
+VIN────┤├────GND
+
+CN17────┤├────GND

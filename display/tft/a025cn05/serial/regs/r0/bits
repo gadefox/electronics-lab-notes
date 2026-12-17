@@ -1,0 +1,17 @@
+bit value
+0   charge pump 0: will be shut down, 1: normal operating (default)
+1   PWM 0: will be shut down (default), 1: normal operating
+2   0: timing controller, source driver and DC/DC converter is off, 1: normal operating (default)
+3   0: reset all registers to default value, 1: normal operating
+4   -
+5   -
+6   -
+7   -
+8   -
+9   -
+10  -
+11  r/w
+12  0
+13  0
+14  0
+15  0

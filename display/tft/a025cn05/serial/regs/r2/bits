@@ -1,0 +1,17 @@
+bit value
+0   0: right to left scan, 1: left toright scan (default)
+1   0: down to up scan, 1: up to down scan (default)
+2   -
+3   FRP polarity 0: the same as FRP, neg. at the first line (default) 1: inverted
+4   -
+5   -
+6   -
+7   -
+8   -
+9   -
+10  -
+11  r/w
+12  0
+13  0
+14  1
+15  0
