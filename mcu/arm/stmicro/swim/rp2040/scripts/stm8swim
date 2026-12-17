@@ -534,8 +534,10 @@ def cmd_shell(args: argparse.Namespace) -> int:
         elif cmd in ("c", "resume"):
           resume_core(probe)
         elif cmd in ("s", "step"):
-          for _ in range(int(rest[0], 0) if rest else 1):
+          count = int(rest[0], 0) if rest else 1
+          for i in range(1, count + 1):
             step_core(probe)
+            print(f"{i}: ", end="")
             dump_cpu_regs(probe)
         elif cmd == "cpu":
           dump_cpu_regs(probe)
@@ -545,8 +547,12 @@ def cmd_shell(args: argparse.Namespace) -> int:
           addr = int(rest[0], 0)
           n = int(rest[1], 0) if len(rest) > 1 else 1
           print(probe.read_memory(addr, n).hex(" "))
+        elif cmd == "wr":  # wr <addr> <value>
+          addr = int(rest[0], 0)
+          val = int(rest[1], 0)
+          write_u8(probe, addr, val)
         else:
-          print("commands: halt resume step [n] cpu dm rd <addr> [len] quit")
+          print("commands: halt; resume; step [n]; cpu; dm; rd <addr> [len]; wr <addr> <val>; quit")
       except ProtocolError as exc:
         print(f"error: {exc}")
   return 0
@@ -571,7 +577,7 @@ def build_parser() -> argparse.ArgumentParser:
   add_common(p)
   p.set_defaults(func=cmd_probe)
 
-  p = sub.add_parser("enter-debug", help="enter SWIM and print initialization timing/debug state")
+  p = sub.add_parser("enter", help="enter SWIM and print initialization timing/debug state")
   add_common(p)
   p.set_defaults(func=cmd_enter_debug)
 
@@ -591,7 +597,7 @@ def build_parser() -> argparse.ArgumentParser:
   p.add_argument("--out", required=True)
   p.set_defaults(func=cmd_read)
 
-  p = sub.add_parser("write-ram", help="write bytes to RAM")
+  p = sub.add_parser("write", help="write bytes to RAM")
   add_common(p)
   p.add_argument("--addr", type=parse_int, required=True)
   p.add_argument("--file", required=True)
@@ -602,13 +608,13 @@ def build_parser() -> argparse.ArgumentParser:
   p.add_argument("--device", choices=sorted(DEVICES), required=True)
   p.set_defaults(func=cmd_rop_status)
 
-  p = sub.add_parser("set-rop", help="enable STM8 ROP/readout protection")
+  p = sub.add_parser("rop-set", help="enable STM8 ROP/readout protection")
   add_common(p)
   p.add_argument("--device", choices=sorted(DEVICES), required=True)
   p.add_argument("--yes-i-know", action="store_true", help="confirm that readout protection will be enabled")
   p.set_defaults(func=cmd_set_rop)
 
-  p = sub.add_parser("unprotect-rop", help="disable STM8 ROP by destructive mass erase")
+  p = sub.add_parser("rop-erase", help="disable STM8 ROP by destructive mass erase")
   add_common(p)
   p.add_argument("--device", choices=sorted(DEVICES), required=True)
   p.add_argument("--yes-erase-all", action="store_true", help="confirm destructive mass erase")
