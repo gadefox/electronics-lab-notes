@@ -1,41 +1,52 @@
 VCC────────AVDD
-      0Ω
+    R35=0Ω
     (large)
 
 VCC────┤├────GND
+       C3
+
+         C13
+       ┌──┤├──┐
+VCC────┤      ├────GND
+       └──┤├──┘
+         C20
 
 VCC────┤├────AGND
-      1µF
+     C4=1µF
 
 AVDD────┤├────AGND
-       1µF
+      C10=1µF
 
 AVDD1────┤├────GND
-        1µF
+      C11=1µF
+
+7────┤├────GND
+     C22
 
 FB────AGND
 
 V1────┤├────V2
-     1µF
+    C6=1µF
 
 V3────┤├────V4
-     1µF
+    C9=1µF
 
 VGH────┤├────GND
+       C5
 
 VGOFF_H────┤├────GND
-          1µF
+         C7=1µF
 
 VGOFF_L────┤├────GND
-          1µF
+         C8=1µF
 
        AVDD
         │
-         10kΩ
+         R14=10kΩ
         │
-        │   10µF
+        │ C19=10µF
 VCOM────┼────┤├────FRP
         │
-         34.8kΩ
+         R13=34.8kΩ
         │
      VGOFF_L

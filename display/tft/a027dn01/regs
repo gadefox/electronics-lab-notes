@@ -15,7 +15,7 @@ R12  06 00000110    DCLKpol=+, HSYNCpol=-, VSYNCpol=-
 R13  40 01000000    contrast_gain=1
 R14  40 01000000    sub-contrast_R=1
 R15  40 01000000    sub-brightness_R=1
-R16  40 01000000    sub_contrast_B=1
+R16  40 01000000    sub-contrast_B=1
 R17  40 01000000    sub-brightness_B=1
 R18  00 00000000
 R19  00 00000000
