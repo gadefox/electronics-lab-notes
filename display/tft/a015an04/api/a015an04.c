@@ -40,7 +40,7 @@ static inline void pio_init(PIO pio, uint sm, uint offset) {
 
   // Shift right (LSB first), autopull every 8 bits. DMA feeds single bytes,
   // so each FIFO word carries one dot (or one line header).
-  sm_config_set_out_shift(&c, true, true, 8);
+  sm_config_set_out_shift(&c, true, true, 6);
   sm_config_set_fifo_join(&c, PIO_FIFO_JOIN_TX);
 
   float div = (float)clock_get_hz(clk_sys) / (2.0f * DCLK_HZ);
@@ -70,9 +70,9 @@ static inline void pio_init(PIO pio, uint sm, uint offset) {
 //------------------------------------------------------------------------------
 // Serial wire
 
-#define PIN_SCL  16
-#define PIN_SDA  17
-#define PIN_CS   18
+#define PIN_SCL  13
+#define PIN_SDA  11
+#define PIN_CS   12
 
 //------------------------------------------------------------------------------
 

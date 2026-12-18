@@ -1,8 +1,29 @@
-                     f.bead
-DCLK/CS/SCL/SDA────┬────────[LCD]
-                   │
-                   └───┤├───GND
+            E4                  (ferrite bead)
+DCLK────┬────────[LCD]
+        │
+        └───┤├───GND
+           C23
+
+     E1                         (ferrite bead)
+CS────────┬────[LCD]
+           │
+           └───┤├───GND
+              C15
+
+      E2                        (ferrite bead)
+SCL────────┬────[LCD]
+            │
+            └───┤├───GND
+               C14
+
+      E3                        (ferrite bead)
+SDA────────┬────[LCD]
+            │
+            └───┤├───GND
+               C16
 
 VIN────┤├────GND
+      C12
 
-CN17────┤├────GND
+17────┤├────GND
+     C17
