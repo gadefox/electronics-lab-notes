@@ -7,6 +7,6 @@
 +04+len      byte       7F       rlen            rlen < 9
 +05+len      byte[rlen] 7F       rdata
 +05+len+rlen byte       7F       rchk            see `chk`
-+06+len+rlen byte       7F       status          0: OK, 30: err
++06+len+rlen byte       7F       status          0: success
 ----
  07+len+rlen sizeof
