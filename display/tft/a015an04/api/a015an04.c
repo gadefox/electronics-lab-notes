@@ -116,7 +116,9 @@ static inline void serial_reset(void) {
 
 #define FRAME_LINES  262
 #define V_START      25   // VSYNC line -> first active line (tvbp = 25 tH)
-#define VS_LINES     1    // one line carries the VSYNC pulse (2 DCLK wide)
+
+// Stream index of the single line carrying the VSYNC pulse (1 line wide).
+#define VSYNC_LINE   (FRAME_LINES - V_START)
 
 #define STREAM_SIZE  (FRAME_LINES + TFT_H * TFT_W)
 #define ROW_STRIDE   (TFT_W + 1)
@@ -134,10 +136,9 @@ static void stream_init(void) {
   uint8_t *p = stream_buf;
 
   for (int i = 0; i < FRAME_LINES; i++) {
-    int line = (i + V_START) % FRAME_LINES;
     bool act = i < TFT_H;
 
-    *p++ = (line >= VS_LINES ? 1 : 0) | (act ? 2 : 0);  // bit0 VSYNC, bit1 DATA
+    *p++ = (i == VSYNC_LINE ? 0 : 1) | (act ? 2 : 0);  // bit0 VSYNC, bit1 DATA
     if (act)
       p += TFT_W;
   }

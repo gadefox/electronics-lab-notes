@@ -1,6 +1,5 @@
 /*
  * LCD register reader for STM8S103K3, 3-wire bit-bang: nCS=PC1, CLK=PD4, DATA=PD5.
- * Build: sdcc -mstm8 --std-c99 lcd_read.c -o lcd_read.ihx
  * Results are left in RAM, read them over SWIM.
  */
 #include <stdint.h>
