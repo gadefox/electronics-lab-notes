@@ -151,6 +151,6 @@ void tft_pixel(uint16_t x, uint16_t y, uint32_t rgb) {
   if (x >= TFT_W || y >= TFT_H)
     return;
 
-  int comp = ((y & 1) + x) % 3;  // 0=R 1=G 2=B (delta arrangement)
+  int comp = x % 3;  // 0=R 1=G 2=B (delta arrangement)
   ROW(y)[x] = (rgb >> (16 - 8 * comp)) & 0xFF;
 }

@@ -5,7 +5,8 @@
 #include "button.h"
 #include "hp8600ui.h"
 
-#define TEST_UI  1
+#define TEST_UI  0
+#define TEST_LCD  1
 
 //------------------------------------------------------------------------------
 // UI panel commands
@@ -154,32 +155,44 @@ static void rect(int x0, int y0, int w, int h, uint32_t c) {
 // The panel shows one color component per dot (delta layout), so vertical
 // lines are 3 dots wide (one full R,G,B triad) to stay white, not tinted.
 #define FRAME  3
+#define PX  3  // subpixels per pixel horizontally (R,G,B)
+
+// Rect in pixel units, converted to subpixel units on X.
+static inline void rectp(int x, int y, int w, int h, uint32_t c) {
+  rect(x * PX, y, w * PX, h, c);
+}
 
 static void pat_align(void) {
   const uint32_t WHITE = RGB888(255, 255, 255);
-  rect(0, 0, TFT_W, TFT_H, RGB888(0, 0, 34));
+  const int W = TFT_W / PX;  // 320 pixels
+  const int H = TFT_H;       // 240 pixels
 
-  rect(0, 0, TFT_W, FRAME, WHITE);
-  rect(0, TFT_H - FRAME, TFT_W, FRAME, WHITE);
-  rect(0, 0, FRAME, TFT_H, WHITE);
-  rect(TFT_W - FRAME, 0, FRAME, TFT_H, WHITE);
+  rectp(0, 0, W, H, RGB888(0, 0, 34));
 
-  rect(0, 0, 12, 12, RGB888(255, 0, 0));
-  rect(TFT_W - 12, 0, 12, 12, RGB888(0, 255, 0));
-  rect(0, TFT_H - 12, 12, 12, RGB888(0, 0, 255));
-  rect(TFT_W - 12, TFT_H - 12, 12, 12, RGB888(255, 255, 0));
+  // frame
+  rectp(0, 0, W, FRAME, WHITE);
+  rectp(0, H - FRAME, W, FRAME, WHITE);
+  rectp(0, 0, FRAME, H, WHITE);
+  rectp(W - FRAME, 0, FRAME, H, WHITE);
+
+  // corner markers, 12x12 pixels
+  rectp(0, 0, 12, 12, RGB888(255, 0, 0));
+  rectp(W - 12, 0, 12, 12, RGB888(0, 255, 0));
+  rectp(0, H - 12, 12, 12, RGB888(0, 0, 255));
+  rectp(W - 12, H - 12, 12, 12, RGB888(255, 255, 0));
 
   // rulers from the top-left and bottom-right corner, inside the frame
   for (int i = 14; i < 100; i++) {
     int len = (i % 10 == 0) ? 10 : (i % 5 == 0) ? 6 : 3;
-    rect(i, FRAME, 1, len, WHITE);                            // top, from left
-    rect(FRAME, i, len, 1, WHITE);                            // left, from top
-    rect(TFT_W - 1 - i, TFT_H - FRAME - len, 1, len, WHITE);  // bottom, from right
-    rect(TFT_W - FRAME - len, TFT_H - 1 - i, len, 1, WHITE);  // right, from bottom
+    rectp(i, FRAME, 1, len, WHITE);                            // top, from left
+    rectp(FRAME, i, len, 1, WHITE);                            // left, from top
+    rectp(W - 1 - i, H - FRAME - len, 1, len, WHITE);          // bottom, from right
+    rectp(W - FRAME - len, H - 1 - i, len, 1, WHITE);          // right, from bottom
   }
 
-  rect(TFT_W / 2 - 15, TFT_H / 2 - 1, 30, 2, WHITE);
-  rect(TFT_W / 2 - 1, TFT_H / 2 - 15, 3, 30, WHITE);
+  // center cross, 30x30 pixels
+  rectp(W / 2 - 15, H / 2 - 1, 30, 2, WHITE);
+  rectp(W / 2 - 1, H / 2 - 15, 3, 30, WHITE);
 }
 
 // Alternating dots white/black: check the delta color pattern stays clean.

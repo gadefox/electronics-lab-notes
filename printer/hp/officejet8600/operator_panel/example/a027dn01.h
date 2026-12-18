@@ -1,1 +1,1 @@
-../../../../../display/tft/a027dn01/api/a027dn01.h
+../lcd/api/a027dn01.h
