@@ -9,6 +9,6 @@
 9  DCLK
 10 VCC
 11 GND
-12 VGH              ; power supply for LCD driving
-13 VO               ; operating voltage for LCD driving
-14 FGND             ; front panel GND
+12 VBOOST
+13 VO
+14 FGND
