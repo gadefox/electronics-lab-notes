@@ -1,4 +1,3 @@
 VCC=5V
-VEE=
-VEE2=
-VOUT=
+V+=?V
+Vin=?V

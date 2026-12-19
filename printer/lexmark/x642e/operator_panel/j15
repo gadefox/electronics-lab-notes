@@ -1,4 +1,4 @@
-1 5V IN
-2 BUTTON HOME
-3 BUTTON HELP (5V default, GND when push Go)
+1 5V
+2 SW_HOME
+3 SW_HELP               ; default=5V
 4 GND
