@@ -3,10 +3,10 @@
 3  D2               ; x=4*n+1
 4  D3               ; x=4*n
 5  EN
-6  FRAME            ; next display cycle
+6  VSYNC
 7  -
-8  LATCH            ; display data latch; tpw=45ns
-9  SHIFT            ; display data shift; tpw=45ns
+8  HSYNC
+9  DCLK
 10 VCC
 11 GND
 12 VGH              ; power supply for LCD driving

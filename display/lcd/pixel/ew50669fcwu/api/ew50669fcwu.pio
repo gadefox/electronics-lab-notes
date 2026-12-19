@@ -1,0 +1,52 @@
+; Pins:
+;   side-set: bit0 = DCLK, bit1 = HSYNC
+;   set pin:  VSYNC
+;   out pins: D0-D3
+;
+; Frame buffer: 1 bpp, LSB first, autopull 32 bits.
+; One DCLK period = 2 PIO cycles.
+;
+; Line = 80 periods = 79 plain periods + 1 "last" period. The last period has
+; a longer DCLK-low phase that holds the HSYNC pulse (1 cycle wide):
+;   DCLK falls -> 1 cycle -> HSYNC high (1 cycle) -> HSYNC falls (latch) ->
+;   3 cycles -> next DCLK rising edge.
+; Line length is 164 PIO cycles. The frame wrap adds 2 more cycles (once per frame).
+;
+; Registers:
+;   ISR = 239 (constant, preloaded from C): lines per frame - 1
+;   x   = 18 (reloaded every line): group loop count - 1 (19 groups x 4 periods)
+;   y   = line counter
+;
+; VSYNC is high for the whole first line and falls 1 cycle after the HSYNC
+; falling edge of that line (thold >= 100 ns).
+
+.program ew50669fcwu
+.side_set 2
+
+.wrap_target
+  mov y, isr            side 0b00        ; y = 239
+  set pins, 1           side 0b00        ; VSYNC high for line 0
+line:
+  out pins, 4           side 0b01        ; 4 plain periods per group
+  nop                   side 0b00
+  out pins, 4           side 0b01
+  nop                   side 0b00
+  out pins, 4           side 0b01
+  nop                   side 0b00
+  out pins, 4           side 0b01
+  jmp x-- line          side 0b00        ; 19 groups = 76 periods
+
+  out pins, 4           side 0b01        ; 3 more plain periods (79 total)
+  nop                   side 0b00
+  out pins, 4           side 0b01
+  nop                   side 0b00
+  out pins, 4           side 0b01
+  nop                   side 0b00
+
+  out pins, 4           side 0b01        ; last period: DCLK high (1 cycle)
+  set x, 18             side 0b00        ; DCLK falls, reload group counter
+  nop                   side 0b10        ; HSYNC high (1 cycle)
+  nop                   side 0b00        ; HSYNC falls = line latch
+  set pins, 0           side 0b00        ; VSYNC low (1 cycle after HSYNC fall)
+  jmp y-- line          side 0b00        ; next line, falls through after line 240
+.wrap
