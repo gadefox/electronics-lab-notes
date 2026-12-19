@@ -4,7 +4,7 @@
 4  D3               pixel(4*i,y)
 5  EN               1kΩ pull-down
 6  FRAME            next display cycle
-7  NC
+7  -
 8  LATCH            display data latch; 45ns pulse
 9  SHIFT            display data shift; 45ns pulse
 10 VCC              power supply for logic circuit
