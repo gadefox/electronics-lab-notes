@@ -6,13 +6,13 @@
 6  D3
 7  VCC
 8  D2
-9  ?
+9  -
 10 D1
 11 SDA
 12 D0
 13 GND
 14 DCLK
-15 Vin
+15 -
 16 HSYNC
-17 ?
+17 -
 18 VSYNC

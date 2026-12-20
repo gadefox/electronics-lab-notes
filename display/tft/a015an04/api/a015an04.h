@@ -5,7 +5,7 @@
 
 #define RGB666(r, g, b)  (((uint32_t)(r) << 12) | ((uint32_t)(g) << 6) | (uint32_t)(b))
 
-#define TFT_W 280
+#define TFT_W 282
 #define TFT_H 220
 
 void tft_init(void);
