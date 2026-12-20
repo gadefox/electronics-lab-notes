@@ -1,2 +1,1 @@
-Vin=5V
-Vout=?V
+3.7≤VCC≤5V      ; typ. 5V

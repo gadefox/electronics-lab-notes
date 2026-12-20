@@ -7,7 +7,7 @@
  .term{fill:#fff}
 </style>
 <rect x="0" y="0" width="900" height="560" style="fill:#fff;stroke:none"/>
-<circle cx="40" cy="245" r="5" class="term"/><text x="28" y="233" class="t">+5V</text>
+<circle cx="40" cy="245" r="5" class="term"/><text x="28" y="233" class="t">VCC</text>
 <circle cx="40" cy="330" r="5" class="term"/><text x="28" y="233" class="t"></text>
 <line x1="45" y1="245" x2="140" y2="245"/>
 <path d="M140,245 a7.5,7.5 0 0 1 15.0,0 a7.5,7.5 0 0 1 15.0,0 a7.5,7.5 0 0 1 15.0,0 a7.5,7.5 0 0 1 15.0,0"/>
