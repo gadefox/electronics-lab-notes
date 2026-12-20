@@ -115,7 +115,7 @@ static inline void serial_reset(void) {
 // Stream buffer
 
 #define FRAME_LINES  262
-#define V_START      23   // VSYNC line -> first active line (tvbp = 24 tH)
+#define V_START      23   // VSYNC line -> first active line (tvbp = 23 tH)
 
 // Stream index of the single line carrying the VSYNC pulse (1 line wide).
 #define VSYNC_LINE   (FRAME_LINES - V_START)

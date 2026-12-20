@@ -1,6 +1,6 @@
 ; tH = 362 DCLK:
 ;   0          HSYNC low (1 DCLK)
-;   1..60      back porch
+;   1..60      back porch (thbp = 61 DCLK incl. HSYNC low)
 ;   61..342    282 pixels
 ;   343..361   front porch
 ;
@@ -10,10 +10,10 @@
 .side_set 2                      ; bit0 = DCLK, bit1 = HSYNC
 
 .wrap_target
-; ---- idx 358, 359: read VSYNC bit, HSYNC=H ----
+; ---- idx 360, 361: read VSYNC bit, HSYNC=H ----
   out x, 1           side 0b10   ; bit0 -> x
   jmp !x vs_line     side 0b11   ; x==0 -> VSYNC line
-  nop                side 0b10   ; (idx 359)
+  nop                side 0b10   ; (idx 361)
   nop                side 0b11
 
 ; ---- idx 0: HSYNC low, 1 DCLK ----
@@ -21,7 +21,7 @@ hs_low:
   set y, 1           side 0b00   ; outer loop counter (2 passes)
   nop                side 0b01
 
-; ---- idx 1..56: back porch ----
+; ---- idx 1..60: back porch ----
   set pins, 1        side 0b10   ; VSYNC=H, HSYNC=H
 outer:
   set x, 26          side 0b11
@@ -31,33 +31,33 @@ inner:
   jmp y-- outer      side 0b10   ; 2x inner loop: idx 2..56
   out y, 1           side 0b11   ; idx 57: bit1 -> y (data flag)
   out null, 32       side 0b10   ; idx 58: drop the rest, autopull loads next word
-  mov x, isr         side 0b11   ; x = 279
+  mov x, isr         side 0b11   ; x = 281
   nop                side 0b10   ; idx 59 (padding)
   nop                side 0b11
   nop                side 0b10   ; idx 60
   jmp !y blank       side 0b11
 
-; ---- idx 61..340: 280 DCLK of data ----
+; ---- idx 61..342: 282 DCLK of data ----
 data:
   out pins, 6        side 0b10
   jmp x-- data       side 0b11
-  jmp tail           side 0b10   ; idx 341
+  jmp tail           side 0b10   ; idx 343
 
-; ---- blank line: 280 DCLK ----
+; ---- blank line: 282 DCLK ----
 blank:
   nop                side 0b10
   jmp x-- blank      side 0b11
-  nop                side 0b10   ; idx 341
+  nop                side 0b10   ; idx 343
 
 ; ---- front porch ----
 tail:
   set x, 15          side 0b11
 tail_loop:
   nop                side 0b10
-  jmp x-- tail_loop  side 0b11   ; 20 DCLK: idx 342..357
+  jmp x-- tail_loop  side 0b11   ; 16 DCLK: idx 344..359
 .wrap
 
-; ---- VSYNC line: VSYNC low from idx 359 (HSYNC falls 1 DCLK later) ----
+; ---- VSYNC line: VSYNC low from idx 361 (HSYNC falls 1 DCLK later) ----
 vs_line:
   set pins, 0        side 0b10
   jmp hs_low         side 0b11
