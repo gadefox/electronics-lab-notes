@@ -1,2 +1,3 @@
-VCC=3.3V
 Vin=5V
+VCC=3.3V
+VLCD=26.4V

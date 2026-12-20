@@ -4,5 +4,5 @@
 4 VO                    ; contrast wheel output
 5 VO
 6 GND
-7 VEE
-8 VEE
+7 VLCD
+8 12V
