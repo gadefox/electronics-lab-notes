@@ -1,2 +1,5 @@
 VCC=3.3V
-VBOOST=26.4V
+VLCD=26.4V
+
+V+=VO-Vbe               ; Vbe=0.7V
+VLCD-43 kΩ / 42 kΩ.7V≤VO≤VLCD       ; 3kΩ/42kΩ×V+≥LM324_rail (1.5V)

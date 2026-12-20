@@ -1,3 +1,3 @@
-VCC=5V
-V+=?V
-Vin=?V
+VCC1=5V
+VCC2=12V
+VLCD=26.4V

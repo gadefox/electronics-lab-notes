@@ -29,7 +29,7 @@
 <polygon points="860,470 860,570 970,520" fill="#fff"/>
 <text stroke="none" fill="#000" x="865" y="492" text-anchor="start" font-size="14">+</text>
 <text stroke="none" fill="#000" x="865" y="559" text-anchor="start" font-size="14">−</text>
-<text stroke="none" fill="#000" x="978" y="541" text-anchor="start" font-size="11">LM324 1/4</text>
+<text stroke="none" fill="#000" x="978" y="541" text-anchor="start" font-size="11">LA6324N 1/4</text>
 <line x1="420" y1="485" x2="860" y2="485"/>
 <text stroke="none" fill="#000" x="845" y="478" text-anchor="end" font-size="11">3</text>
 <line x1="860" y1="555" x2="820" y2="555"/>
@@ -46,7 +46,7 @@
 <polygon points="860,670 860,770 970,720" fill="#fff"/>
 <text stroke="none" fill="#000" x="865" y="692" text-anchor="start" font-size="14">+</text>
 <text stroke="none" fill="#000" x="865" y="759" text-anchor="start" font-size="14">−</text>
-<text stroke="none" fill="#000" x="978" y="741" text-anchor="start" font-size="11">LM324 2/4</text>
+<text stroke="none" fill="#000" x="978" y="741" text-anchor="start" font-size="11">LA6324N 2/4</text>
 <line x1="420" y1="685" x2="860" y2="685"/>
 <text stroke="none" fill="#000" x="845" y="678" text-anchor="end" font-size="11">5</text>
 <line x1="860" y1="755" x2="820" y2="755"/>
@@ -60,7 +60,7 @@
 <polygon points="860,870 860,970 970,920" fill="#fff"/>
 <text stroke="none" fill="#000" x="865" y="892" text-anchor="start" font-size="14">+</text>
 <text stroke="none" fill="#000" x="865" y="959" text-anchor="start" font-size="14">−</text>
-<text stroke="none" fill="#000" x="978" y="941" text-anchor="start" font-size="11">LM324 3/4</text>
+<text stroke="none" fill="#000" x="978" y="941" text-anchor="start" font-size="11">LA6324N 3/4</text>
 <line x1="420" y1="885" x2="860" y2="885"/>
 <text stroke="none" fill="#000" x="845" y="878" text-anchor="end" font-size="11">10</text>
 <line x1="860" y1="955" x2="820" y2="955"/>
@@ -74,7 +74,7 @@
 <polygon points="860,1070 860,1170 970,1120" fill="#fff"/>
 <text stroke="none" fill="#000" x="865" y="1092" text-anchor="start" font-size="14">+</text>
 <text stroke="none" fill="#000" x="865" y="1159" text-anchor="start" font-size="14">−</text>
-<text stroke="none" fill="#000" x="978" y="1141" text-anchor="start" font-size="11">LM324 4/4</text>
+<text stroke="none" fill="#000" x="978" y="1141" text-anchor="start" font-size="11">LA6324N 4/4</text>
 <line x1="420" y1="1085" x2="860" y2="1085"/>
 <text stroke="none" fill="#000" x="845" y="1078" text-anchor="end" font-size="11">12</text>
 <line x1="860" y1="1155" x2="820" y2="1155"/>
@@ -203,7 +203,7 @@
 <circle cx="1150" cy="720" r="3.5" fill="#000"/>
 <circle cx="1250" cy="720" r="3.5" fill="#000"/>
 <circle cx="200" cy="270" r="4" fill="#fff"/>
-<text stroke="none" fill="#000" x="190" y="266" text-anchor="end" font-size="13">VO</text>
+<text stroke="none" fill="#000" x="190" y="274" text-anchor="end" font-size="13">VO</text>
 <line x1="204" y1="270" x2="390" y2="270"/>
 <circle cx="300" cy="270" r="3.5" fill="#000"/>
 <line x1="300" y1="270" x2="300" y2="310"/>
@@ -218,11 +218,11 @@
 <line x1="390" y1="260" x2="420" y2="240"/>
 <line x1="420" y1="240" x2="420" y2="214"/>
 <circle cx="420" cy="210" r="4" fill="#fff"/>
-<text stroke="none" fill="#000" x="410" y="206" text-anchor="end" font-size="13">VEE</text>
+<text stroke="none" fill="#000" x="435" y="200" text-anchor="end" font-size="13">VLCD</text>
 <line x1="390" y1="280" x2="420" y2="300"/>
 <polygon points="414,296 403.2,294.2 408.2,286.8" fill="#000"/>
 <line x1="420" y1="300" x2="420" y2="379"/>
-<text stroke="none" fill="#000" x="432" y="274" text-anchor="start" font-size="13">Q1 “R1A”</text>
+<text stroke="none" fill="#000" x="432" y="274" text-anchor="start" font-size="13">"R1A" MMST3904</text>
 <circle cx="420" cy="340" r="3.5" fill="#000"/>
 <line x1="420" y1="340" x2="910" y2="340"/>
 <line x1="910" y1="340" x2="910" y2="460"/>
