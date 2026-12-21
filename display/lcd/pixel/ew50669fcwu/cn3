@@ -10,5 +10,5 @@
 10 VCC
 11 GND
 12 VLCD
-13 VO
+13 VO               ; contrast
 14 FGND

@@ -1,3 +1,5 @@
-VCC1=5V
-VCC2=12V
+VCC=5V
 VLCD=26.4V
+
+Vin≤12.45V                  ; (VLCD-LM324_rail)/max(gain)
+1.82×Vin≤Vout≤2×Vin
