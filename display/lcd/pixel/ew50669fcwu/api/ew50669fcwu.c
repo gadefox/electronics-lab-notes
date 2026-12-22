@@ -15,7 +15,7 @@
 #define PIN_HSYNC  (PIN_DCLK + 1)
 #define PIN_VSYNC  2   // VSYNC
 #define PIN_DATA   3   // D0-D3
-#define PIN_EN     7   // H = display on, L = display off
+#define PIN_EN     10  // H = display on, L = display off
 
 #define MASK_DCLK   (1u << PIN_DCLK)
 #define MASK_HSYNC  (1u << PIN_HSYNC)

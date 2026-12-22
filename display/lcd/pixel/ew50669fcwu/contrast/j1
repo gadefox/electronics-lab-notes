@@ -1,8 +1,8 @@
-1 VCC
+1 VCC1
 2 SW
 3 GND
-4 Vout
-5 Vout
+4 VCON
+5 VCON
 6 GND
 7 VLCD
-8 Vin
+8 VCC2

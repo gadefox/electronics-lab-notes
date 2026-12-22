@@ -1,3 +1,0 @@
-#!/bin/rc
-
-picotool load -x out/disp.uf2
