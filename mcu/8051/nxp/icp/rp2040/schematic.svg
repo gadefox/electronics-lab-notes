@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 400" width="640" height="400" font-family="sans-serif" font-size="14" xmlns:c2pa="http://c2pa.org/manifest">
+  <rect width="640" height="400" fill="#fff"/>
+  <g stroke="#000" stroke-width="2" fill="none">
+    <path d="M90 50 H330 V130 L300 155"/>
+    <path d="M220 50 V80 M220 140 V170"/>
+    <rect x="210" y="80" width="20" height="60"/>
+    <path d="M90 170 H120 M180 170 H300"/>
+    <rect x="120" y="160" width="60" height="20"/>
+    <path d="M300 185 L330 210 V240 H530"/>
+    <path d="M390 240 V283 M390 293 V350 M375 283 H405 M375 293 H405"/>
+    <path d="M460 240 V265 M460 325 V350"/>
+    <rect x="450" y="265" width="20" height="60"/>
+    <path d="M90 350 H530"/>
+    <path d="M300 140 V200" stroke-width="4"/>
+  </g>
+  <polygon points="307,149.2 319.4,145.3 313,137.6" fill="#000"/>
+  <g fill="#000">
+    <circle cx="220" cy="50" r="4"/>
+    <circle cx="220" cy="170" r="4"/>
+    <circle cx="390" cy="240" r="4"/>
+    <circle cx="460" cy="240" r="4"/>
+    <circle cx="390" cy="350" r="4"/>
+    <circle cx="460" cy="350" r="4"/>
+  </g>
+  <g fill="#fff" stroke="#000" stroke-width="2">
+    <circle cx="86" cy="50" r="4"/>
+    <circle cx="86" cy="170" r="4"/>
+    <circle cx="86" cy="350" r="4"/>
+    <circle cx="534" cy="240" r="4"/>
+    <circle cx="534" cy="350" r="4"/>
+  </g>
+  <g fill="#000">
+    <g text-anchor="end">
+      <text x="76" y="55">3V3</text>
+      <text x="76" y="175">GP5</text>
+      <text x="76" y="355">GND</text>
+    </g>
+    <text x="546" y="245">VDD</text>
+    <text x="546" y="355">VSS</text>
+    <text x="236" y="115">4.7kΩ</text>
+    <text x="150" y="150" text-anchor="middle">1.5kΩ</text>
+    <text x="344" y="170">2N3906</text>
+    <text x="336" y="128">E</text>
+    <text x="286" y="163">B</text>
+    <text x="336" y="214">C</text>
+    <text x="367" y="292" text-anchor="end">100nF</text>
+    <text x="478" y="300">4.7kΩ</text>
+  </g>
+</svg>
