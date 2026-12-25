@@ -1,3 +1,4 @@
+#include <stdio.h>
 #include "pico/stdlib.h"
 #include "hardware/gpio.h"
 #include "icp.h"
@@ -5,32 +6,22 @@
 //------------------------------------------------------------------------------
 // Pins
 
-#define PIN_PCL  2
-#define PIN_PDA  3
-#define PIN_RST  4
-#define PIN_VCC  5  // high-side switch (P-MOSFET / PNP), active low
-
-//------------------------------------------------------------------------------
-// Timing
-
-#define HALF_BIT_US    1
-#define RST_PULSE_US   10    // datasheet: RST high 1..32 us
-#define ENTRY_PULSES   7
-#define POWER_OFF_MS   100   // let target VDD capacitors discharge
-#define BUSY_MS        500
-#define ERASE_POLL_US  10000
+#define PIN_PCL  16
+#define PIN_PDA  17
+#define PIN_RST  18
+#define PIN_VCC  27  // high-side switch (P-MOSFET / PNP), active low
 
 //------------------------------------------------------------------------------
 // Opcodes
 
-#define WR_FMADRL    0x08
-#define WR_FMADRH    0x0A
-#define WR_FMDATA    0x0C
-#define RD_FMDATA    0x0D
-#define WR_FMCON     0x0E
-#define RD_FMCON     0x0F
-#define WR_FMDATA_I  0x04
-#define RD_FMDATA_I  0x05
+#define WR_FMDATA_I   0x04
+#define RD_FMDATA_I   0x05
+#define WR_FMADRL     0x08
+#define WR_FMADRH     0x0A
+#define WR_FMDATA     0x0C
+#define RD_FMDATA     0x0D
+#define WR_FMCON      0x0E
+#define RD_FMCON      0x0F
 
 // FMCON commands
 #define CMD_LOAD   0x00
@@ -44,7 +35,6 @@
 #define CMD_ERS_G  0x72
 
 #define CCP_KEY     0x96
-#define FMCON_BUSY  0x80
 
 //------------------------------------------------------------------------------
 // Wire level, LSB first
@@ -59,9 +49,9 @@ static inline void shift_out(uint8_t data) {
   for (int i = 0; i < 8; i++) {
     gpio_put(PIN_PCL, 0);
     gpio_put(PIN_PDA, (data >> i) & 1);
-    sleep_us(HALF_BIT_US);
+    sleep_us(1);
     gpio_put(PIN_PCL, 1);
-    sleep_us(HALF_BIT_US);
+    sleep_us(1);
   }
   gpio_put(PIN_PDA, 1);
 }
@@ -73,9 +63,9 @@ static inline uint8_t shift_in(void) {
   gpio_set_dir(PIN_PDA, GPIO_IN);
 
   for (int i = 0; i < 8; i++) {
-    sleep_us(HALF_BIT_US);
+    sleep_us(1);
     gpio_put(PIN_PCL, 1);
-    sleep_us(HALF_BIT_US);
+    sleep_us(1);
     data |= (uint8_t)gpio_get(PIN_PDA) << i;
     gpio_put(PIN_PCL, 0);
   }
@@ -105,14 +95,20 @@ static inline void set_address(uint16_t addr) {
 
 // false = timeout (no target: PDA pull-up reads 0xFF, so busy stays set)
 static bool wait_ready(void) {
-  absolute_time_t end = make_timeout_time_ms(BUSY_MS);
+  absolute_time_t end = make_timeout_time_ms(500);
 
   do {
-    if (!(reg_read(RD_FMCON) & FMCON_BUSY))
-      return true;
+    uint8_t status = reg_read(RD_FMCON);
+    if (!(status & FMCON_BUSY))
+      return !(status & FMCON_ERR);
   } while (!time_reached(end));
 
   return false;
+}
+
+// FMCON: bit 7 busy, bits 3..0 = HVA, HVE, SV, OI
+uint8_t icp_status(void) {
+  return reg_read(RD_FMCON);
 }
 
 //------------------------------------------------------------------------------
@@ -136,22 +132,30 @@ void icp_exit(void) {
 
 void icp_enter(void) {
   icp_exit();
-  sleep_ms(POWER_OFF_MS);
+  sleep_ms(100);  // let target VDD capacitors discharge
 
   gpio_put(PIN_VCC, 0);  // power on with RST held low
   sleep_ms(5);
 
-  for (int i = 0; i < ENTRY_PULSES; i++) {
+  for (int i = 0; i < 7; i++) {
     gpio_put(PIN_RST, 1);
-    sleep_us(RST_PULSE_US);
+    sleep_us(10);
     gpio_put(PIN_RST, 0);
-    sleep_us(RST_PULSE_US);
+    sleep_us(10);
   }
 
   gpio_put(PIN_RST, 1);
   gpio_put(PIN_PCL, 1);
   gpio_put(PIN_PDA, 1);
   sleep_ms(1);
+}
+
+void icp_run(void) {
+  icp_exit();
+  sleep_ms(100);  // let target VDD capacitors discharge
+  gpio_set_dir(PIN_PDA, GPIO_IN);  // the target drives PDA
+  gpio_put(PIN_VCC, 0);
+  gpio_put(PIN_RST, 1);  // RST low at power-up would hold the target in reset
 }
 
 //------------------------------------------------------------------------------
@@ -176,22 +180,8 @@ bool icp_clear_ccp(void) {
   return wait_ready();
 }
 
-void icp_read_id(icp_id_t *id) {
-  id->mfg = icp_read_config(0x10);
-  id->id1 = icp_read_config(0x11);
-  id->id2 = icp_read_config(0x12);
-}
-
 //------------------------------------------------------------------------------
 // Code flash
-
-void icp_read(uint16_t addr, uint8_t *data, uint len) {
-  reg_write(WR_FMCON, CMD_LOAD);  // leave config access mode
-  set_address(addr);
-
-  for (uint i = 0; i < len; i++)
-    data[i] = reg_read(RD_FMDATA_I);
-}
 
 // data must not cross a page boundary
 bool icp_program_page(uint16_t addr, const uint8_t *data, uint len) {
@@ -228,7 +218,7 @@ bool icp_erase_chip(void) {
   reg_write(WR_FMCON, CMD_ERS_G);
 
   // silicon workaround: without dummy reads it stays busy forever
-  absolute_time_t end = make_timeout_time_us(ERASE_POLL_US);
+  absolute_time_t end = make_timeout_time_us(10000);
   do {
     reg_read(RD_FMDATA_I);
   } while (!time_reached(end));
@@ -238,6 +228,32 @@ bool icp_erase_chip(void) {
 
 //------------------------------------------------------------------------------
 // CRC
+
+#define CRC_POLY  0x00400007u
+
+// same CRC as the chip computes, used for verify
+static inline uint32_t crc_byte(uint32_t crc, uint8_t data) {
+  static const uint8_t tap_bit[8] = { 0, 3, 5, 8, 10, 13, 16, 18 };
+
+  uint32_t msb = crc >> 31;
+  uint32_t tap = 0;
+
+  for (int i = 0; i < 8; i++)
+    tap |= (uint32_t)((data >> i) & 1) << tap_bit[i];
+
+  crc = (crc << 1) ^ tap;
+  if (msb)
+    crc ^= CRC_POLY;
+  return crc;
+}
+
+uint32_t icp_crc_buf(const uint8_t *data, size_t len) {
+  uint32_t crc = 0;
+
+  for (uint i = 0; i < len; i++)
+    crc = crc_byte(crc, data[i]);
+  return crc;
+}
 
 static bool read_crc(uint8_t cmd, uint32_t *crc) {
   reg_write(WR_FMCON, cmd);

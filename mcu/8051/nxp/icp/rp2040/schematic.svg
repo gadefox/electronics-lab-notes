@@ -32,7 +32,7 @@
   <g fill="#000">
     <g text-anchor="end">
       <text x="76" y="55">3V3</text>
-      <text x="76" y="175">GP5</text>
+      <text x="76" y="175">GP27</text>
       <text x="76" y="355">GND</text>
     </g>
     <text x="546" y="245">VDD</text>
