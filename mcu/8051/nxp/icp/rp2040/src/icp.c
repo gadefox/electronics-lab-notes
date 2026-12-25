@@ -4,14 +4,6 @@
 #include "icp.h"
 
 //------------------------------------------------------------------------------
-// Pins
-
-#define PIN_PCL  16
-#define PIN_PDA  17
-#define PIN_RST  18
-#define PIN_VCC  27  // high-side switch (P-MOSFET / PNP), active low
-
-//------------------------------------------------------------------------------
 // Opcodes
 
 #define WR_FMDATA_I   0x04
@@ -34,7 +26,7 @@
 #define CMD_ERS_S  0x71
 #define CMD_ERS_G  0x72
 
-#define CCP_KEY     0x96
+#define CCP_KEY  0x96
 
 //------------------------------------------------------------------------------
 // Wire level, LSB first
@@ -47,31 +39,31 @@ static inline void gpio_init_output(uint pin, bool val) {
 
 static inline void shift_out(uint8_t data) {
   for (int i = 0; i < 8; i++) {
-    gpio_put(PIN_PCL, 0);
-    gpio_put(PIN_PDA, (data >> i) & 1);
+    gpio_put(ICP_PCL, 0);
+    gpio_put(ICP_PDA, (data >> i) & 1);
     sleep_us(1);
-    gpio_put(PIN_PCL, 1);
+    gpio_put(ICP_PCL, 1);
     sleep_us(1);
   }
-  gpio_put(PIN_PDA, 1);
+  gpio_put(ICP_PDA, 1);
 }
 
 static inline uint8_t shift_in(void) {
   uint8_t data = 0;
 
-  gpio_put(PIN_PCL, 0);
-  gpio_set_dir(PIN_PDA, GPIO_IN);
+  gpio_put(ICP_PCL, 0);
+  gpio_set_dir(ICP_PDA, GPIO_IN);
 
   for (int i = 0; i < 8; i++) {
     sleep_us(1);
-    gpio_put(PIN_PCL, 1);
+    gpio_put(ICP_PCL, 1);
     sleep_us(1);
-    data |= (uint8_t)gpio_get(PIN_PDA) << i;
-    gpio_put(PIN_PCL, 0);
+    data |= (uint8_t)gpio_get(ICP_PDA) << i;
+    gpio_put(ICP_PCL, 0);
   }
 
-  gpio_put(PIN_PDA, 1);
-  gpio_set_dir(PIN_PDA, GPIO_OUT);
+  gpio_put(ICP_PDA, 1);
+  gpio_set_dir(ICP_PDA, GPIO_OUT);
   return data;
 }
 
@@ -115,47 +107,44 @@ uint8_t icp_status(void) {
 // Power and mode entry
 
 void icp_init(void) {
-  gpio_init_output(PIN_VCC, 1);  // off
-  gpio_init_output(PIN_RST, 0);
-  gpio_init_output(PIN_PCL, 0);
-  gpio_init_output(PIN_PDA, 0);
-  gpio_pull_up(PIN_PDA);
-}
-
-void icp_exit(void) {
-  // all signals low, so the target is not back-powered through its pins
-  gpio_put(PIN_RST, 0);
-  gpio_put(PIN_PCL, 0);
-  gpio_put(PIN_PDA, 0);
-  gpio_put(PIN_VCC, 1);
+  gpio_init_output(ICP_VCC, 1);  // off
+  gpio_init_output(ICP_RST, 0);
+  gpio_init_output(ICP_PCL, 0);
+  gpio_init_output(ICP_PDA, 0);
+  gpio_pull_up(ICP_PDA);
 }
 
 void icp_enter(void) {
   icp_exit();
   sleep_ms(100);  // let target VDD capacitors discharge
 
-  gpio_put(PIN_VCC, 0);  // power on with RST held low
+  gpio_put(ICP_VCC, 0);  // power on with RST held low
   sleep_ms(5);
 
   for (int i = 0; i < 7; i++) {
-    gpio_put(PIN_RST, 1);
+    gpio_put(ICP_RST, 1);
     sleep_us(10);
-    gpio_put(PIN_RST, 0);
+    gpio_put(ICP_RST, 0);
     sleep_us(10);
   }
 
-  gpio_put(PIN_RST, 1);
-  gpio_put(PIN_PCL, 1);
-  gpio_put(PIN_PDA, 1);
+  gpio_put(ICP_RST, 1);
+  gpio_put(ICP_PCL, 1);
+  gpio_put(ICP_PDA, 1);
   sleep_ms(1);
 }
 
+void icp_exit(void) {
+  // all signals low, so the target is not back-powered through its pins
+  gpio_put(ICP_RST, 0);
+  gpio_put(ICP_PCL, 0);
+  gpio_put(ICP_PDA, 0);
+  gpio_put(ICP_VCC, 1);
+}
+
 void icp_run(void) {
-  icp_exit();
-  sleep_ms(100);  // let target VDD capacitors discharge
-  gpio_set_dir(PIN_PDA, GPIO_IN);  // the target drives PDA
-  gpio_put(PIN_VCC, 0);
-  gpio_put(PIN_RST, 1);  // RST low at power-up would hold the target in reset
+  gpio_put(ICP_VCC, 0);
+  gpio_put(ICP_RST, 1);  // RST low at power-up would hold the target in reset
 }
 
 //------------------------------------------------------------------------------

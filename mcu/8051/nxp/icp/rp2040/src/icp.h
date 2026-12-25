@@ -5,6 +5,14 @@
 #include <stdint.h>
 
 //------------------------------------------------------------------------------
+// Pins
+
+#define ICP_PCL  16
+#define ICP_PDA  17
+#define ICP_RST  18
+#define ICP_VCC  27  // high-side switch (P-MOSFET / PNP), active low
+
+//------------------------------------------------------------------------------
 // Configuration space addresses
 
 #define CFG_UCFG1    0x00  // watchdog, reset pin, brownout, oscillator

@@ -1,18 +1,18 @@
 #include <stdio.h>
 #include <string.h>
-#include "pico/stdlib.h"
 #include "pico/stdio_usb.h"
+#include "pico/stdlib.h"
 #include "icp.h"
 
 //------------------------------------------------------------------------------
 // Dump P89LPC933 sector 0 using a helper running from sector 1
  
-#define PIN_RX       17     // PDA, LPC933 P0.4
-#define UART_ID      uart0
-#define BAUD         57600
+#define PIN_RX   ICP_PDA
+#define UART_ID  uart0
+#define BAUD     57600
  
-#define FLASH_SIZE   4096
-#define DUMPER_ADDR  0x0400
+#define FLASH_SIZE  4096
+#define PROG_ADDR   0x0400
  
 static uint8_t flash[FLASH_SIZE];
 static const uint8_t prog[] = {
@@ -108,7 +108,7 @@ static bool dumper_check(void) {
   icp_enter();
 
   uint32_t crc = 0;
-  bool ok = icp_crc_sector(DUMPER_ADDR, &crc);
+  bool ok = icp_crc_sector(PROG_ADDR, &crc);
   ok &= (crc == 0 || crc == dumper_crc());
 
   icp_exit();
@@ -118,21 +118,21 @@ static bool dumper_check(void) {
 static bool dumper_install(void) {
   icp_enter();
 
-  bool status = icp_program_page(DUMPER_ADDR, prog, sizeof(prog));
+  bool status = icp_program_page(PROG_ADDR, prog, sizeof(prog));
   uint8_t fmcon = icp_status();  // error bits of the program operation
 
   // was the helper really written?
   uint32_t crc = 0;
-  bool got = icp_crc_sector(DUMPER_ADDR, &crc);
+  bool got = icp_crc_sector(PROG_ADDR, &crc);
 
   printf("status: %d fmcon: %02X crc read: %d\n", status, fmcon, got);
   printf("stub crc: %08lX expected: %08lX\n",
          (unsigned long)crc, (unsigned long)dumper_crc());
 
   bool ok = status && got && crc == dumper_crc();
-  ok &= icp_write_config(CFG_VECTOR, DUMPER_ADDR >> 8);
+  ok &= icp_write_config(CFG_VECTOR, PROG_ADDR >> 8);
   ok &= icp_write_config(CFG_STATUS, 0x01);  // boot from vector
-  ok &= icp_read_config(CFG_VECTOR) == (DUMPER_ADDR >> 8);
+  ok &= icp_read_config(CFG_VECTOR) == (PROG_ADDR >> 8);
   ok &= icp_read_config(CFG_STATUS) == 0x01;
 
   icp_exit();
@@ -142,6 +142,9 @@ static bool dumper_install(void) {
 static uint dumper_receive(void) {
   uint len = 0;
 
+  icp_exit();
+  sleep_ms(100);                   // let target VDD capacitors discharge
+  gpio_set_dir(ICP_PDA, GPIO_IN);  // the target drives PDA
   icp_run();
   sleep_ms(10);
 
@@ -163,13 +166,13 @@ static void dumper_remove(uint8_t vector, uint8_t status) {
   icp_enter();
   icp_write_config(CFG_STATUS, status);
   icp_write_config(CFG_VECTOR, vector);
-  icp_erase_page(DUMPER_ADDR);
+  icp_erase_page(PROG_ADDR);
 
   uint32_t crc0 = 0;
   icp_crc_sector(0, &crc0);
 
   uint32_t crc1 = 0;
-  icp_crc_sector(DUMPER_ADDR / ICP_SECTOR_SIZE, &crc1);
+  icp_crc_sector(PROG_ADDR, &crc1);
 
   printf("restored: vector %02X status %02X\n",
          icp_read_config(CFG_VECTOR), icp_read_config(CFG_STATUS));
